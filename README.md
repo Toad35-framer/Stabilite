@@ -2,7 +2,7 @@
 
 Simulateur pédagogique de contreventement : un bâtiment à ossature en 3D qu’on pousse à la souris, qu’on contrevente, puis qu’on soumet au vent et au séisme pour le voir tenir… ou s’effondrer comme un château de cartes.
 
-**Utiliser l’outil :** [https://toad35-framer.github.io/outils-bois/simul-stabilite/](https://toad35-framer.github.io/Stabilite/)
+**Utiliser l’outil :** https://toad35-framer.github.io/Stabilite/
 
 ## Deux modes au démarrage
 
