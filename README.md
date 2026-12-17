@@ -1,13 +1,21 @@
-# Simul’ Stabilité — Beta v1.0
+# Simul’ Stabilité — Beta v1.1
 
 Simulateur pédagogique de contreventement : un bâtiment à ossature en 3D qu’on pousse à la souris, qu’on contrevente, puis qu’on soumet au vent et au séisme pour le voir tenir… ou s’effondrer comme un château de cartes.
 
-**Utiliser l’outil :** [https://toad35-framer.github.io/outils-bois/simul-stabilite/](https://toad35-framer.github.io/Stabilite/)
+**Utiliser l’outil :** https://toad35-framer.github.io/outils-bois/simul-stabilite/
 
 ## Deux modes au démarrage
 
 - **Missions** : 3 initiations (le triangle, le câble, la diagonale bois et le panneau) puis 15 missions en trois blocs (stabilité de base, vent, séisme). Chaque mission part d’un bâtiment qui ne tient pas, avec ses contraintes, ses outils débloqués, 3 indices au maximum et une épreuve automatique. Chaque réussite débloque la suivante.
 - **Libre** : tous les outils et tous les réglages, pour construire et tester ce qu’on veut.
+
+## Nouveautés de la Beta v1.1
+
+- Menus « Outils » et « Légende » ouverts au survol, en haut à gauche de la 3D.
+- Texte de la mission en pleine largeur au-dessus de la 3D.
+- Sélection au lasso (Ctrl + glisser, ou case « Sélection au lasso ») pour contreventer plusieurs rectangles d’un coup.
+- Initiations guidées pas à pas, avec un encadré « Sur le chantier » et un écran de bienvenue.
+- Initiation 3 : découverte des efforts en couleur (bleu traction, rouge compression).
 
 ## Ce que fait l’outil
 

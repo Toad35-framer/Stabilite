@@ -254,7 +254,18 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
 .opt{display:grid;gap:6px;background:var(--formbg);border-radius:6px;padding:8px}
 
 /* ---------- Missions ---------- */
-.blk.mis{border:2px solid #FFD54F;background:#fffdf3}
+.blk.mis{border:2px solid #FFD54F;background:#fffdf3;margin-top:14px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(260px,.9fr);gap:6px 22px;align-items:start}
+.blk.mis[hidden]{display:none}
+.mis .mc{min-width:0}
+@media (max-width:1000px){.blk.mis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mis .mc3{grid-column:1/-1}}
+@media (max-width:640px){.blk.mis{grid-template-columns:minmax(0,1fr)}}
+.mis .mguide{list-style:none;margin:6px 0;padding:8px 10px;background:#eef5fc;border-radius:8px;font-size:13px;line-height:1.4}
+.mis .mguide li{padding:3px 0 3px 24px;position:relative;color:#6b7785}
+.mis .mguide li i{position:absolute;left:0;top:3px;font-style:normal;width:18px;text-align:center}
+.mis .mguide li.ok{color:#15803d}.mis .mguide li.ok span{text-decoration:line-through;text-decoration-color:#15803d66}
+.mis .mguide li.cur{color:#1a1a1a;font-weight:700}.mis .mguide li.cur i{color:#c2410c}
+.mis .mguide .gt{font-weight:700;color:#1F4E79;padding-left:0;margin-bottom:2px}
+.mis .mctx{font-size:12.5px;line-height:1.45;margin:6px 0;background:#f6f1e7;border-left:3px solid #c08850;padding:6px 8px;border-radius:4px}
 .mis .mhead h3{margin:2px 0 0;font-size:16px}
 .mis .mhead small{display:block;color:var(--text3);font-size:12px;margin-top:2px}
 .mis .mtag{display:inline-block;background:#1F4E79;color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px}
@@ -296,6 +307,26 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
 .spot-box.shake{animation:spotShake .35s}
 @keyframes spotShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 
+/* menu des outils dans la 3D */
+.tbar{position:absolute;left:10px;top:10px;z-index:5;display:flex;gap:6px;align-items:flex-start}
+.tmenu{position:relative}
+.tmicon .qm{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1F4E79;color:#fff;font-size:13px}
+.lexblk{margin-top:14px}
+.tmicon{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #1F4E79;border-radius:8px;padding:5px 9px;cursor:pointer;font:inherit;color:#1F4E79;box-shadow:0 2px 8px rgba(31,78,121,.18)}
+.tmicon svg{width:22px;height:22px;fill:none;stroke:#1F4E79;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tmicon b{font-size:13px}.tmicon i{font-style:normal;font-size:11px;transition:transform .15s}
+.tmpanel{display:none;position:absolute;left:0;top:calc(100% + 4px);width:290px;max-height:calc(min(66vh,680px) - 60px);overflow:auto;background:#fff;border:.5px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(31,78,121,.25)}
+.tmpanel::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+.tmpanel h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:6px;color:#1F4E79}
+.tmenu:hover .tmpanel,.tmenu.open .tmpanel{display:block}
+.tmenu:hover .tmicon i,.tmenu.open .tmicon i{transform:rotate(90deg)}
+.tmenu .hint{font-size:12px}
+.tmenu .ck.lasso{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px}.tmenu .ck.lasso small{color:var(--text3)}
+.tmicon.pulse{animation:tmPulse .8s infinite alternate}
+@keyframes tmPulse{from{box-shadow:0 0 0 0 rgba(255,213,79,.9);border-color:#1F4E79}to{box-shadow:0 0 0 8px rgba(255,213,79,.35);border-color:#d01f1f}}
+.lassosvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.lassosvg polygon{fill:rgba(255,213,79,.18);stroke:#c2410c;stroke-width:1.5;stroke-dasharray:6 4}
+
 </style>
 </head>
 <body>
@@ -303,7 +334,7 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
   <div class="wrap">
     <div>
       <h1><span class="brand">Simul’ Stabilité</span> — Contreventement et stabilité d’un bâtiment</h1>
-      <p>Bâtiment filaire en 3D, poussée à la souris, vent, séisme, câbles, diagonales, liens, panneaux, murs maçonnés, ouvertures, ancrages, destruction réaliste et vent Eurocode — J.Pineau + Claude · Beta v1.0</p>
+      <p>Bâtiment filaire en 3D, poussée à la souris, vent, séisme, câbles, diagonales, liens, panneaux, murs maçonnés, ouvertures, ancrages, destruction réaliste et vent Eurocode — J.Pineau + Claude · Beta v1.1</p>
     </div>
     <div class="hdr-actions">
       <button class="guide-btn" id="homeBtn" type="button">Accueil</button>
@@ -315,10 +346,10 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
 <div class="wrap">
   <div class="disclaimer"><span aria-hidden="true">⚠</span><span><b>Outil pédagogique :</b> la simulation donne des ordres de grandeur pour comprendre le contreventement. Elle ne remplace ni une note de calcul (Eurocodes 1, 5 et 8) ni l’avis d’un bureau d’études.</span></div>
 
+  <div class="blk mis" id="misBlk" hidden></div>
   <div class="sim">
     <!-- ===== Colonne gauche : bâtiment, assemblages, outils ===== -->
     <div class="col">
-      <div class="blk mis" id="misBlk" hidden></div>
       <div class="blk" id="blkBat">
         <h3><span class="n">1</span>Bâtiment</h3>
         <div class="row"><label>Hauteur</label><div class="seg" id="s-niv"><button data-v="0">RDC</button><button data-v="1">R+1</button><button data-v="2">R+2</button></div></div>
@@ -350,28 +381,8 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
         <label class="ck"><input type="checkbox" id="c-imperf"> Défaut d’aplomb initial h/300<button class="q" type="button" data-q="imperf">?</button></label>
       </div>
 
-      <div class="blk">
-        <h3><span class="n">3</span>Outils<button class="q" type="button" data-q="outils">?</button></h3>
-        <div class="tools" id="tools">
-          <button data-t="pousser"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-7a1.5 1.5 0 0 1 3 0V12M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 7-6.5 7-3 0-4.3-1.6-5.6-4L3.4 13a1.5 1.5 0 0 1 2.5-1.6L8 14"/></svg>Pousser</button>
-          <button data-t="cable"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 21 21 3" stroke-dasharray="2 2"/></svg>Câble acier</button>
-          <button data-t="bois"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 21 21 3" stroke-width="3.4" stroke="#9a6a2e"/></svg>Diagonale bois</button>
-          <button data-t="lien"><svg viewBox="0 0 24 24"><path d="M4 21V4h17"/><path d="M4 13 12 4" stroke-width="3" stroke="#9a6a2e"/></svg>Lien</button>
-          <button data-t="panneau"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="#9fd3f0" fill-opacity=".7"/></svg>Panneau</button>
-          <button data-t="mur"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="#cfcac4"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/></svg>Mur maçonné</button>
-          <button data-t="ouverture"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><rect x="8" y="9" width="8" height="12" fill="#1e293b" fill-opacity=".5"/></svg>Ouverture</button>
-          <button data-t="liaison"><svg viewBox="0 0 24 24"><path d="M3 20h9V4"/><circle cx="12" cy="20" r="3" fill="#fff"/></svg>Assemblage</button>
-          <button data-t="gomme"><svg viewBox="0 0 24 24"><path d="m4 15 9-9 7 7-6 6H8z"/><path d="M9 10l7 7M8 20h12"/></svg>Gomme</button>
-        </div>
-        <div class="hint" id="toolHint"></div>
-        <div class="opt" id="optMur" hidden><div class="row"><label for="i-murmat">Matériau</label><select id="i-murmat"><option value="parpaing">Parpaing 20 cm</option><option value="banche">Béton banché 18 cm</option></select></div><div class="row"><label for="i-murext">Étendue</label><select id="i-murext"><option value="case">Ce rectangle</option><option value="niveau">Toute la file, ce niveau</option><option value="file">Toute la file, tous niveaux</option></select></div></div>
-        <div class="opt" id="optOuv" hidden><div class="row"><label for="i-ouvtype">Type</label><select id="i-ouvtype"><option value="fenetre">Fenêtre</option><option value="porte">Porte</option><option value="baie">Grande baie / porte de garage</option></select></div></div>
-        <div class="row"><label for="i-cible">Cibler</label><select id="i-cible"><option value="tous">Tous les plans</option><option value="mur">Murs et portiques</option><option value="plancher">Planchers</option><option value="versant">Versants et combles</option></select></div>
-        <div class="btns"><button class="btn ghost sm" id="b-undo" type="button" title="Ctrl+Z">↶ Annuler</button><button class="btn ghost sm" id="b-clear" type="button">Retirer tous les contreventements</button></div>
-      </div>
-
       <div class="blk" id="blkScen">
-        <h3><span class="n">4</span>Scénarios à essayer</h3>
+        <h3><span class="n">3</span>Scénarios à essayer</h3>
         <select id="i-scen"></select>
         <div class="hint" id="scenTxt"></div>
         <button class="btn sm" id="b-scen" type="button">Charger ce scénario</button>
@@ -390,10 +401,40 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
       </div>
       <div class="vbox" id="vbox">
         <canvas id="cv"></canvas>
+        <div class="tbar">
+        <div class="tmenu" id="tmenu">
+          <button class="tmicon" id="tmicon" type="button" aria-label="Outils de contreventement"><span id="tmcur"></span><b>Outils</b><i>▸</i></button>
+          <div class="tmpanel">
+            <h3>Outils<button class="q" type="button" data-q="outils">?</button></h3>
+        <div class="tools" id="tools">
+          <button data-t="pousser"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-7a1.5 1.5 0 0 1 3 0V12M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 7-6.5 7-3 0-4.3-1.6-5.6-4L3.4 13a1.5 1.5 0 0 1 2.5-1.6L8 14"/></svg>Pousser</button>
+          <button data-t="cable"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 21 21 3" stroke-dasharray="2 2"/></svg>Câble acier</button>
+          <button data-t="bois"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 21 21 3" stroke-width="3.4" stroke="#9a6a2e"/></svg>Diagonale bois</button>
+          <button data-t="lien"><svg viewBox="0 0 24 24"><path d="M4 21V4h17"/><path d="M4 13 12 4" stroke-width="3" stroke="#9a6a2e"/></svg>Lien</button>
+          <button data-t="panneau"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="#9fd3f0" fill-opacity=".7"/></svg>Panneau</button>
+          <button data-t="mur"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="#cfcac4"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/></svg>Mur maçonné</button>
+          <button data-t="ouverture"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><rect x="8" y="9" width="8" height="12" fill="#1e293b" fill-opacity=".5"/></svg>Ouverture</button>
+          <button data-t="liaison"><svg viewBox="0 0 24 24"><path d="M3 20h9V4"/><circle cx="12" cy="20" r="3" fill="#fff"/></svg>Assemblage</button>
+          <button data-t="gomme"><svg viewBox="0 0 24 24"><path d="m4 15 9-9 7 7-6 6H8z"/><path d="M9 10l7 7M8 20h12"/></svg>Gomme</button>
+        </div>
+        <div class="hint" id="toolHint"></div>
+        <div class="opt" id="optMur" hidden><div class="row"><label for="i-murmat">Matériau</label><select id="i-murmat"><option value="parpaing">Parpaing 20 cm</option><option value="banche">Béton banché 18 cm</option></select></div><div class="row"><label for="i-murext">Étendue</label><select id="i-murext"><option value="case">Ce rectangle</option><option value="niveau">Toute la file, ce niveau</option><option value="file">Toute la file, tous niveaux</option></select></div></div>
+        <div class="opt" id="optOuv" hidden><div class="row"><label for="i-ouvtype">Type</label><select id="i-ouvtype"><option value="fenetre">Fenêtre</option><option value="porte">Porte</option><option value="baie">Grande baie / porte de garage</option></select></div></div>
+        <div class="row"><label for="i-cible">Cibler</label><select id="i-cible"><option value="tous">Tous les plans</option><option value="mur">Murs et portiques</option><option value="plancher">Planchers</option><option value="versant">Versants et combles</option></select></div>
+        <label class="ck lasso"><input type="checkbox" id="c-lasso"> Sélection au lasso<small>(ou Ctrl + glisser)</small></label>
+        <div class="btns"><button class="btn ghost sm" id="b-undo" type="button" title="Ctrl+Z">↶ Annuler</button><button class="btn ghost sm" id="b-clear" type="button">Retirer tous les contreventements</button></div>
+          </div>
+        </div>
+        <div class="tmenu lmenu" id="lmenu">
+          <button class="tmicon" id="lmicon" type="button" aria-label="Légende"><b class="qm">?</b><b>Légende</b><i>▸</i></button>
+          <div class="tmpanel"><h3>Légende</h3><div class="legend" id="legend"></div></div>
+        </div>
+        </div>
+        <svg class="lassosvg" id="lassoSvg"><polygon id="lassoPoly"/></svg>
         <div class="lbls" id="lbls"></div>
         <div class="status-pill" id="pill"></div>
         <div class="tip" id="tip" hidden></div>
-        <div class="help" id="vhelp">Clic gauche glissé dans le vide : tourner · clic droit ou Maj : déplacer · molette : zoom</div>
+        <div class="help" id="vhelp">Clic gauche glissé dans le vide : tourner · clic droit ou Maj : déplacer · molette : zoom · Ctrl + glisser : lasso</div>
       </div>
       <div class="ctrl">
         <div class="cg" id="g-vent">
@@ -425,6 +466,10 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
           <div class="seg" id="s-time"><button data-v="pause" aria-label="Pause">❚❚</button><button data-v="0.25">Ralenti</button><button data-v="1">Normal</button></div>
         </div>
       </div>
+      <div class="blk lexblk">
+        <h3>Comprendre</h3>
+        <div id="lexique" class="lex"></div>
+      </div>
     </div>
 
     <!-- ===== Colonne droite : état, mesures, diagnostic ===== -->
@@ -437,14 +482,6 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
       <div class="blk">
         <h3>Diagnostic de stabilité<button class="q" type="button" data-q="diag">?</button></h3>
         <div id="diag" class="diag"></div>
-      </div>
-      <div class="blk">
-        <h3>Légende</h3>
-        <div class="legend" id="legend"></div>
-      </div>
-      <div class="blk">
-        <h3>Comprendre</h3>
-        <div id="lexique" class="lex"></div>
       </div>
     </div>
   </div>
@@ -521,6 +558,7 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
     <div class="btns" style="margin-top:10px"><button class="btn" type="button" data-close>Compris</button></div>
   </div>
 </div>
+
 
 <footer class="wrap">
   <div>Simulateur pédagogique de stabilité : bâtiment filaire en 3D, raideur des assemblages, contreventements (câbles, diagonales bois, panneaux), vent et séisme</div>
@@ -2558,6 +2596,38 @@ function applyTool(hit) {
   if (!b.p && !b.d[0] && !b.d[1] && !b.l) delete BR[hit.c.key]; else BR[hit.c.key] = b;
   majContreventement();
 }
+/* ---------- Lasso : appliquer l'outil à tous les rectangles entourés ---------- */
+const LASSO_T = ['cable', 'bois', 'panneau', 'lien', 'gomme'];
+function inPoly(x, y, L) { let r = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) { const [xi, yi] = L[i], [xj, yj] = L[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) r = !r; } return r; }
+function lassoCells(L) {
+  return M.cells.filter(c => {
+    if (!cellOk(c)) return false;
+    const q = cellPts(c), m = [0, 1, 2].map(i => q.reduce((s, p) => s + p[i], 0) / 4), s = toScreen(m);
+    return s[2] < 1 && inPoly(s[0], s[1], L);
+  });
+}
+function applyMany(cells, cornerOk) {
+  const t = U.tool;
+  if (!LASSO_T.includes(t)) { showTip('Le lasso sert aux contreventements : câble, diagonale bois, lien, panneau ou gomme'); return 0; }
+  const corners = c => [0, 1, 2, 3].filter(k => lienGeo(sim.p0, c.n, k, M) && (!cornerOk || cornerOk(c, k)));
+  cells = cells.filter(c => !P.murs[c.key] && (t === 'lien' || t === 'gomme' || c.ghost == null) && (t !== 'lien' || corners(c).length));
+  if (!cells.length) { showTip('Aucun rectangle utilisable dans le lasso'); return 0; }
+  const has = c => { const b = BR[c.key]; if (!b) return false; if (t === 'panneau') return !!b.p; if (t === 'lien') return corners(c).every(k => b.l && b.l[k]); return !!b.d && b.d[0] === t && b.d[1] === t; };
+  const off = t === 'gomme' || cells.every(has);
+  pushUndo();
+  for (const c of cells) {
+    if (t === 'gomme') { delete BR[c.key]; continue; }
+    const b = BR[c.key] || { p: false, d: [null, null] }; if (!b.d) b.d = [null, null]; if (!b.l) b.l = [false, false, false, false];
+    if (t === 'panneau') b.p = !off;
+    else if (t === 'lien') for (const k of corners(c)) b.l[k] = !off;
+    else b.d = off ? b.d.map(x => x === t ? null : x) : [t, t];
+    if (!b.l.some(x => x)) delete b.l;
+    if (!b.p && !b.d[0] && !b.d[1] && !b.l) delete BR[c.key]; else BR[c.key] = b;
+  }
+  majContreventement();
+  showTip(`Lasso : ${cells.length} rectangle(s) ${off ? 'vidé(s)' : t === 'panneau' ? 'panneauté(s)' : t === 'lien' ? 'avec liens' : 'en croix'}`);
+  return cells.length;
+}
 const JCYCLE = ['rotule', 'semi', 'rigide'];
 function cycleJoint(k) {
   pushUndo();
@@ -2580,11 +2650,13 @@ cv.addEventListener('pointerdown', e => {
       if (k >= 0) {
         const p = new THREE.Vector3(sim.p[3 * k], sim.p[3 * k + 1], sim.p[3 * k + 2]);
         const n = new THREE.Vector3(); cam.getWorldDirection(n);
-        PUSH.k = k; PUSH.plane = new THREE.Plane().setFromNormalAndCoplanarPoint(n, new THREE.Vector3(...DP(k))); PUSH.base = p; PUSH.disp0 = new THREE.Vector3(...DP(k)); PUSH.tgt = PUSH.disp0.clone(); PUSH.f = [0, 0, 0];
+        if (MISON) misEvent('push'); PUSH.k = k; PUSH.plane = new THREE.Plane().setFromNormalAndCoplanarPoint(n, new THREE.Vector3(...DP(k))); PUSH.base = p; PUSH.disp0 = new THREE.Vector3(...DP(k)); PUSH.tgt = PUSH.disp0.clone(); PUSH.f = [0, 0, 0];
         drag = { push: true }; hist.length = 0; return;
       }
     } else if (U.tool === 'liaison') {
       const k = nearestNode(sx, sy); if (k >= 0) { cycleJoint(k); drag = { none: true }; return; }
+    } else if (e.ctrlKey || e.metaKey || U.lasso) {
+      drag = { lasso: [[sx, sy]], hit: pickCell(e) }; return;
     } else {
       const h = pickCell(e); if (h) { misApply(h); drag = { none: true }; return; }
     }
@@ -2596,6 +2668,10 @@ cv.addEventListener('pointermove', e => {
   if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   const [sx, sy] = ndc(e);
   if (drag && drag.pinch && ptrs.size === 2) { ORB.r = Math.max(4, Math.min(300, drag.r * drag.pinch / dist2())); return; }
+  if (drag && drag.lasso) {
+    const l = drag.lasso[drag.lasso.length - 1]; if (Math.hypot(sx - l[0], sy - l[1]) > 3) drag.lasso.push([sx, sy]);
+    $('lassoPoly').setAttribute('points', drag.lasso.map(p => p.join(',')).join(' ')); return;
+  }
   if (drag && drag.push) {
     ray.setFromCamera(mouse, cam); const t = new THREE.Vector3();
     if (ray.ray.intersectPlane(PUSH.plane, t)) PUSH.tgt = t;
@@ -2613,6 +2689,12 @@ cv.addEventListener('pointermove', e => {
 });
 function endPtr(e) {
   ptrs.delete(e.pointerId);
+  if (drag && drag.lasso) {
+    const L = drag.lasso, h = drag.hit; $('lassoPoly').setAttribute('points', '');
+    const xs = L.map(p => p[0]), ys = L.map(p => p[1]);
+    if (L.length > 3 && Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) > 10) misLasso(lassoCells(L));
+    else if (h) misApply(h);
+  }
   if (drag && drag.push) { PUSH.k = -1; PUSH.f = null; hist.length = 0; periodMes = null; }
   if (ptrs.size === 0) drag = null;
 }
@@ -2964,6 +3046,7 @@ $('i-het').addEventListener('change', () => { if ($('i-het').value === '') retur
 $('i-pdeg').addEventListener('change', () => { const x = parseFloat($('i-pdeg').value); if (Number.isFinite(x)) P.pente = Math.max(3, Math.min(60, x)); fillInputs(); rebuild(); });
 $('i-ppct').addEventListener('change', () => { const x = parseFloat($('i-ppct').value); if (Number.isFinite(x)) P.pente = Math.max(3, Math.min(60, Math.atan(x / 100) * 180 / Math.PI)); fillInputs(); rebuild(); });
 $('c-imperf').addEventListener('change', e => { P.imperf = e.target.checked; rebuild(); });
+const LASSO_HINT = ' Pour en poser plusieurs d’un coup : Ctrl + glisser (ou cochez « Sélection au lasso ») et entourez les rectangles.';
 const TOOLHINT = {
   mur: 'Cliquez dans un rectangle de mur pour poser (ou retirer) un mur maçonné. Lourd et raide dans son plan, il ne tient hors de son plan que par son poids s’il n’est pas tenu en tête.',
   ouverture: 'Cliquez dans un mur extérieur pour percer (ou reboucher) une ouverture. Face au vent, elle met le bâtiment en pression : la toiture est soulevée, les autres murs aspirés.',
@@ -2975,8 +3058,13 @@ const TOOLHINT = {
   lien: 'Visez un coin de n’importe quel rectangle (murs, portiques, planchers, versants) : le lien naît à la moitié de la barre la plus courte et part à 45° vers l’autre barre. Pas de lien dans le triangle de la toiture, déjà indéformable.',
   gomme: 'Cliquez sur une diagonale, un lien (près de son coin) ou un panneau pour le retirer. Dans une case sans contreventement, la gomme retire l’ouverture, puis le mur maçonné.'
 };
-function setTool(t) { U.tool = t; $('optMur').hidden = t !== 'mur'; $('optOuv').hidden = t !== 'ouverture'; document.querySelectorAll('#tools button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('toolHint').textContent = TOOLHINT[t]; clearGhost(); }
-document.querySelectorAll('#tools button').forEach(b => b.addEventListener('click', () => setTool(b.dataset.t)));
+function setTool(t) { U.tool = t; const tb = document.querySelector(`#tools button[data-t="${t}"] svg`); if (tb) $('tmcur').innerHTML = tb.outerHTML; $('optMur').hidden = t !== 'mur'; $('optOuv').hidden = t !== 'ouverture'; document.querySelectorAll('#tools button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('toolHint').textContent = TOOLHINT[t] + (LASSO_T.includes(t) ? LASSO_HINT : ''); clearGhost(); }
+document.querySelectorAll('#tools button').forEach(b => b.addEventListener('click', () => { setTool(b.dataset.t); b.blur(); $('tmenu').classList.remove('open'); }));
+$('tmicon').addEventListener('click', () => $('tmenu').classList.toggle('open'));
+$('lmicon').addEventListener('click', () => $('lmenu').classList.toggle('open'));
+$('tmenu').addEventListener('change', e => { if (e.target.tagName === 'SELECT') e.target.blur(); });
+$('c-lasso').addEventListener('change', e => { U.lasso = e.target.checked; });
+cv.addEventListener('pointerdown', () => { $('tmenu').classList.remove('open'); $('lmenu').classList.remove('open'); }, true);
 $('i-cible').addEventListener('change', e => U.cible = e.target.value);
 $('b-undo').addEventListener('click', doUndo);
 $('b-clear').addEventListener('click', () => { pushUndo(); BR = {}; JOV = {}; sim.o.jointsOv = JOV; majLiaisons(); majContreventement(); });
@@ -3025,7 +3113,7 @@ function syncBtns() {
   $('b-seisme').querySelector('span').textContent = SEI.on ? 'Arrêter le séisme' : 'Séisme';
   segOn('s-time', U.paused ? 'pause' : String(U.speed)); rose();
 }
-$('b-rebuild').addEventListener('click', () => { if (EPR) return eprStop(); realReset(); SEI.on = false; syncBtns(); PUSH.k = -1; REB.from = Float64Array.from(sim.p); REB.t = 0; REB.on = true; evList = []; lastEv = 0; periodMes = null; });
+$('b-rebuild').addEventListener('click', () => { if (EPR) return eprStop(); if (MISON) misEvent('rebuild'); realReset(); SEI.on = false; syncBtns(); PUSH.k = -1; REB.from = Float64Array.from(sim.p); REB.t = 0; REB.on = true; evList = []; lastEv = 0; periodMes = null; });
 $('b-reset').addEventListener('click', () => {
   P = defP(); BR = {}; JOV = {}; undo = []; VENT.on = false; VENT.dir = 270; VENT.v = 100; SEI.on = false; SEI.sig = 'alea'; $('i-sig').value = 'alea'; U.paused = false; U.speed = 1;
   $('i-vv').value = VENT.v; evList = []; lastEv = 0; periodMes = null;
@@ -3237,6 +3325,7 @@ const MIS_LIST = [
 ],
 "sol_txt": "Deux liens en tête, un dans chaque coin haut (entre poteau et poutre). Chaque coin devient un petit triangle : le cadre devient un portique et tient dans les deux sens. Il reste souple : il bouge un peu, puis revient.",
 "retenir": "Le triangle est la seule figure géométrique indéformable. Contreventer, c'est créer des triangles. Un lien crée un triangle dans un coin sans fermer le passage.",
+"chantier": "Sur le chantier : c’est le rôle des liens de faîtage et de sablière en charpente traditionnelle, et des goussets dans les portiques. Ils ferment chaque angle en un petit triangle sans boucher le passage.",
 "id": "I1",
 "bloc": 0,
 "geo": {
@@ -3301,6 +3390,28 @@ true
 },
 "T": 6
 }
+],
+"guide": [
+{
+"t": "Prenez l’outil Pousser (la main) et tirez la tête d’un poteau vers la gauche ou la droite : le cadre se couche.",
+"k": "push"
+},
+{
+"t": "Cliquez « ⟳ Reconstruire », sous la 3D, pour le remettre debout.",
+"k": "rebuild"
+},
+{
+"t": "Survolez l’icône « Outils » en haut à gauche de la 3D et choisissez « Lien ».",
+"k": "tool:lien"
+},
+{
+"t": "Cliquez tout près d’un coin du haut (entre poteau et poutre), puis de l’autre : un lien par coin.",
+"k": "n:lien:2"
+},
+{
+"t": "Poussez de nouveau pour sentir la différence, puis cliquez « ▶ Lancer l’épreuve ».",
+"k": "epr"
+}
 ]
 }
 ]
@@ -3324,6 +3435,7 @@ true
 ],
 "sol_txt": "Deux câbles croisés (croix de Saint-André). Quel que soit le sens de la poussée, un des deux câbles est tendu ; l'autre se détend et ne sert à rien à ce moment-là. Un câble Ø10 casse vers 45 kN de traction, soit environ 36 kN de poussée en tête.",
 "retenir": "Un câble ne travaille qu'en traction. Une palée en câbles se fait toujours en croix.",
+"chantier": "Sur le chantier : les hangars métalliques et les halles sont contreventés par des tirants ou des câbles en croix, mis en tension par des tendeurs. Comme une corde, un câble ne peut que tirer, d’où la croix.",
 "id": "I2",
 "bloc": 0,
 "geo": {
@@ -3389,7 +3501,29 @@ true
 ],
 "max": {
 "cable": 2
+},
+"guide": [
+{
+"t": "Ouvrez le menu « Outils » (en haut à gauche de la 3D) et choisissez « Câble acier ».",
+"k": "tool:cable"
+},
+{
+"t": "Cliquez dans le rectangle, près d’une diagonale : un câble se pose.",
+"k": "n:cable:1"
+},
+{
+"t": "Poussez dans un sens puis dans l’autre : d’un côté le câble se tend, de l’autre il se détend et le cadre tombe.",
+"k": "push"
+},
+{
+"t": "Reconstruire, puis posez le second câble sur l’autre diagonale : une croix.",
+"k": "n:cable:2"
+},
+{
+"t": "Lancez l’épreuve.",
+"k": "epr"
 }
+]
 }
 ]
 },
@@ -3412,6 +3546,7 @@ true
 ],
 "sol_txt": "Étape 1 : une diagonale bois tient dans les deux sens, mais elle est plus faible en compression (flambement vers 12 kN de poussée) qu'en traction. Étape 2 : le panneau rend le rectangle indéformable et résiste environ trois fois plus en compression (environ 40 kN de poussée, limité par le clouage, 10 kN par mètre), quel que soit le sens.",
 "retenir": "Le bois travaille en traction et en compression, mais une pièce longue et fine flambe. Le panneau cloué bloque tout le rectangle et résiste plus. On choisit le contreventement selon l'effort à reprendre.",
+"chantier": "Sur le chantier : l’écharpe bois d’une palée ou d’un portail travaille en traction et en compression, mais une pièce longue et fine flambe. Les maisons à ossature bois sont contreventées par des panneaux OSB ou contreplaqué cloués serrés sur tout le pourtour.",
 "id": "I3",
 "bloc": 0,
 "geo": {
@@ -3496,6 +3631,20 @@ null
 ]
 },
 "spot": true,
+"guide": [
+{
+"t": "Choisissez « Diagonale bois » dans le menu « Outils » et posez-en une seule.",
+"k": "n:bois:1"
+},
+{
+"t": "Poussez dans les deux sens : d’un côté elle est tirée, de l’autre elle est poussée.",
+"k": "push"
+},
+{
+"t": "Lancez l’épreuve : la case « Animation de la destruction » vous sera montrée.",
+"k": "epr"
+}
+],
 "winMsg": "<b>Félicitations !</b> Vous venez de débloquer un nouveau système de contreventement : le <b>panneau</b>."
 },
 {
@@ -3530,6 +3679,20 @@ null
 }
 ],
 "failIf": "bois",
+"guide": [
+{
+"t": "Lancez l’épreuve avec votre diagonale : tient-elle à 20 kN ?",
+"k": "epr"
+},
+{
+"t": "Retirez la diagonale (Gomme) et essayez le nouveau système débloqué.",
+"k": "n:panneau:1"
+},
+{
+"t": "Relancez l’épreuve.",
+"k": "epr"
+}
+],
 "failMsg": "<b>Le système choisi n’est pas assez résistant.</b> Sous 20 kN, la diagonale bois comprimée flambe : elle se courbe et ne retient plus rien. Vous n’avez droit qu’à un seul élément : cherchez un autre système de contreventement, plus résistant."
 }
 ]
@@ -5299,8 +5462,9 @@ function misLoad(k) {
   if (!MISON) save(); // garde l'état du mode Libre
   MISON = true;
   const m = MIS_LIST[k];
-  MIS = { m, k, et: 0, ind: 0, sol: false, res: [], msg: '' };
+  MIS = { m, k, et: 0, ind: 0, sol: false, res: [], msg: '', g: 0, ev: new Set() };
   misSetup(m); misApplyUI(); misUI();
+  if (k === 0 && !PROG.seen) { PROG.seen = 1; saveProg(); setTimeout(() => misPop('Bienvenue dans les missions', WELCOME), 300); }
   if (!misTools().includes(U.tool)) setTool('pousser');
 }
 function misRestart() { if (!MIS) return; misLoad(MIS.k); }
@@ -5322,9 +5486,39 @@ function libreLoad() {
 function misQuit() {
   if (EPR) eprStop();
   if (!MISON) return;
-  MISON = false; MIS = null;
+  MISON = false; MIS = null; $('tmicon').classList.remove('pulse');
   libreLoad(); VENT.on = false; SEI.on = false;
   misApplyUI(); fillInputs(); rebuild(); frameCam('3d'); syncBtns(); evList = []; lastEv = 0;
+}
+
+const WELCOME = '<p><b>Comment ça marche :</b></p><ul style="margin:4px 0;padding-left:18px;line-height:1.5"><li><b>Au-dessus de la 3D</b> : la mission, son guide pas à pas (les étapes se cochent toutes seules), les contraintes et le bouton « Lancer l’épreuve ».</li><li><b>En haut à gauche de la 3D</b> : l’icône « Outils ». Survolez-la : le menu s’ouvre (pousser, câble, diagonale, lien, panneau, gomme). Les outils grisés sont verrouillés.</li><li><b>Dans la 3D</b> : clic glissé dans le vide pour tourner, molette pour zoomer.</li><li>Bloqué ? Le bouton <b>💡 Indice</b> donne jusqu’à 3 aides.</li></ul>';
+/* ---------- Guide pas à pas (initiations) ---------- */
+const misGuideL = () => (MIS && misEt().guide) || null;
+function misGuideOk(k) {
+  if (k.startsWith('tool:')) return U.tool === k.slice(5);
+  if (k.startsWith('n:')) { const [, t, v] = k.split(':'); return misCount()[t] >= +v; }
+  return MIS.ev.has(k);
+}
+function misGuide() {
+  const G = misGuideL(); if (!G) return;
+  while (MIS.g < G.length && misGuideOk(G[MIS.g].k)) { MIS.g++; MIS.ev.clear(); }
+  const cur = G[MIS.g]; $('tmicon').classList.toggle('pulse', !!cur && /^(tool:|n:)/.test(cur.k) && !misGuideOk('tool:' + cur.k.split(':')[1]));
+}
+function misEvent(k) { if (!MISON || !MIS) return; MIS.ev.add(k); misUI(); }
+/* ---------- Lasso en mission ---------- */
+function misLasso(cells) {
+  if (!MISON) return applyMany(cells);
+  if (EPR) return;
+  const t = U.tool, m = MIS.m;
+  if (!misTools().includes(t)) return showTip('Outil verrouillé dans cette mission');
+  const lk = m.lock ? misF(m.lock) : null;
+  cells = cells.filter(c => !(lk && lk(c)) && (t === 'gomme' || !P.ouv[c.key]));
+  const cornerOk = m.lienTete ? (c, k) => !(c.type === 'mur' || c.type === 'refend') || sim.p0[3 * c.n[k] + 1] >= Math.max(...c.n.map(q => sim.p0[3 * q + 1])) - 0.01 : null;
+  const snap = JSON.stringify(BR), u = undo.length;
+  if (!applyMany(cells, cornerOk)) return;
+  const n = misCount(), mx = misMax();
+  for (const k in mx) if (n[k] > mx[k]) { BR = JSON.parse(snap); undo.length = u; majContreventement(); showTip(`Limite de la mission : ${mx[k]} ${NOMS[k][mx[k] > 1 ? 1 : 0]} au maximum`); break; }
+  misResetRes(); misUI();
 }
 
 /* ---------- Application des outils (appelée par la souris) ---------- */
@@ -5370,6 +5564,7 @@ document.addEventListener('click', e => {
 }, true);
 
 /* ---------- Affichage du mode mission ---------- */
+document.getElementById('tools').addEventListener('click', () => { if (MISON) setTimeout(misUI, 0); });
 function misApplyUI() {
   const on = MISON;
   $('misBlk').hidden = !on; $('blkBat').hidden = on; $('blkScen').hidden = on;
@@ -5391,18 +5586,25 @@ function misUI() {
     const ic = run ? '<i class="run">●</i>' : !r ? '<i>○</i>' : r.st === 'STABLE' ? '<i class="ok">✓</i>' : '<i class="ko">✗</i>';
     return `<li>${ic}${t.lab}${r && r.st && r.st !== 'STABLE' ? ` : <b>${ST_NOM[r.st]}</b>` : ''}</li>`;
   }).join('');
-  let h = `<div class="mhead"><span class="mtag">${misNom(m)}${m.etapes.length > 1 ? ` · étape ${MIS.et + 1}/${m.etapes.length}` : ''}</span><h3>${m.titre}</h3><small>${m.notion}</small></div>`;
+  misGuide();
+  const G = misGuideL();
+  let h = `<div class="mc mc1"><div class="mhead"><span class="mtag">${misNom(m)}${m.etapes.length > 1 ? ` · étape ${MIS.et + 1}/${m.etapes.length}` : ''}</span><h3>${m.titre}</h3><small>${m.notion}</small></div>`;
   h += `<p class="msit">${m.situation}</p>`;
   if (e.txt) h += `<div class="metape">${e.txt}</div>`;
-  h += `<details class="mdet"${MIS.k < 3 ? ' open' : ''}><summary>Objectif et contraintes</summary><p>${m.objectif}</p><ul>${m.contraintes.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
+  if (G) h += `<ol class="mguide"><li class="gt">Pas à pas</li>${G.map((s, i) => `<li class="${i < MIS.g ? 'ok' : i === MIS.g ? 'cur' : ''}"><i>${i < MIS.g ? '✓' : i === MIS.g ? '▶' : i + 1}</i><span>${s.t}</span></li>`).join('')}</ol>`;
+  h += `</div><div class="mc mc2">`;
+  h += `<details class="mdet"${MIS.k < 3 || !G ? ' open' : ''}><summary>Objectif et contraintes</summary><p>${m.objectif}</p><ul>${m.contraintes.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
+  if (m.chantier) h += `<div class="mctx">${m.chantier}</div>`;
   if (cnt.length) h += `<div class="mcount">${cnt.join('')}</div>`;
+  if (MIS.ind) h += `<ol class="mind">${m.indices.slice(0, MIS.ind).map(x => `<li>${x}</li>`).join('')}</ol>`;
+  if (MIS.sol) h += `<div class="hint msol"><b>Une solution :</b> ${m.sol_txt}</div>`;
+  h += `</div><div class="mc mc3">`;
   h += `<div class="mtests"><div class="lab">Épreuve</div><ul>${tests}</ul>${MIS.msg ? `<div class="mmsg">${MIS.msg}</div>` : ''}</div>`;
   if (EPR) h += `<div class="btns"><button class="btn sm" id="m-stop" type="button">■ Arrêter l’épreuve</button>${EPR.fast ? '' : '<button class="btn ghost sm" id="m-fast2" type="button">Aller au résultat</button>'}</div>`;
   else h += `<div class="btns"><button class="btn" id="m-go" type="button">▶ Lancer l’épreuve</button><button class="btn ghost sm" id="m-fast" type="button" title="Calcule l’épreuve sans l’animer">Résultat rapide</button></div>`;
   h += `<div class="btns"><button class="btn ghost sm" id="m-ind" type="button"${MIS.ind >= 3 ? ' disabled' : ''}>💡 Indice (${MIS.ind}/3)</button><button class="btn ghost sm" id="m-restart" type="button">Recommencer</button><button class="btn ghost sm" id="m-list" type="button">Missions</button></div>`;
-  if (MIS.ind) h += `<ol class="mind">${m.indices.slice(0, MIS.ind).map(x => `<li>${x}</li>`).join('')}</ol>`;
   if (MIS.ind >= 3 && !MIS.sol) h += `<button class="btn ghost sm" id="m-sol" type="button">Voir une solution</button>`;
-  if (MIS.sol) h += `<div class="hint msol"><b>Une solution :</b> ${m.sol_txt}</div>`;
+  h += `</div>`;
   $('misBlk').innerHTML = h;
 }
 $('misBlk').addEventListener('click', e => {
@@ -5421,6 +5623,7 @@ $('misBlk').addEventListener('click', e => {
 function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function eprStart(fast) {
   if (EPR || !MIS) return;
+  misEvent('epr');
   const e = misEt();
   EPR = { tests: e.tests, i: -1, fast, snap: JSON.stringify({ P, BR, JOV }), cam: camSnap(),
     sv: { V: { dir: VENT.dir, v: VENT.v, adv: VENT.adv, terr: VENT.terr, raf: VENT.raf }, S: { ag: SEI.ag, sig: SEI.sig, D: SEI.D, f: SEI.f, dir: SEI.dir }, bard: U.bard } };
@@ -5490,7 +5693,7 @@ function eprEnd(ok) {
   if (!ok) { misUI(); if (MIS.pop) { misPop(MIS.pop[0], MIS.pop[1]); MIS.pop = null; } return; }
   const m = MIS.m;
   if (MIS.et < m.etapes.length - 1) {
-    MIS.et++; MIS.res = []; MIS.msg = `<b class="okc">Étape ${MIS.et} réussie !</b> Passez à l’étape suivante.`;
+    MIS.et++; MIS.g = 0; MIS.ev.clear(); MIS.res = []; MIS.msg = `<b class="okc">Étape ${MIS.et} réussie !</b> Passez à l’étape suivante.`;
     MIS.sol = false; misApplyUI(); misUI(); showWin(true); return;
   }
   const prev = PROG.done[m.id];
