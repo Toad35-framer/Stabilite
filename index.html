@@ -327,6 +327,43 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
 .lassosvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .lassosvg polygon{fill:rgba(255,213,79,.18);stroke:#c2410c;stroke-width:1.5;stroke-dasharray:6 4}
 
+/* menu « Poser sur » */
+.tmpanel.narrow{width:240px}
+.clist{display:grid;gap:4px}.clist button{border:.5px solid #b9c6d3;background:#fff;border-radius:6px;padding:6px 8px;text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.clist button.on{background:var(--yellow);border-color:#c9a100;font-weight:700}
+#cmicon b span{color:#c2410c}
+/* lecteur */
+.vbox .help{bottom:8px;max-width:calc(100% - 330px)}
+.player{position:absolute;left:10px;right:10px;bottom:6px;z-index:5;pointer-events:none}
+.player>*{pointer-events:auto}
+.ptrack{position:relative;height:10px;margin:0 6px 6px;background:rgba(31,78,121,.18);border-radius:5px;cursor:pointer}
+.pfill{position:absolute;left:0;top:0;bottom:0;background:#1F4E79;border-radius:5px;width:0}
+.pstart{position:absolute;left:-6px;top:-3px;width:16px;height:16px;border-radius:50%;background:#1D9E75;border:2px solid #fff;box-shadow:0 0 0 1px #0d5e44}
+.pknob{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#FFD54F;border:2px solid #1F4E79;left:0}
+.pmarks i{position:absolute;top:-3px;width:3px;height:16px;background:#E24B4A;border-radius:2px;margin-left:-1px}
+.pbtns{display:flex;justify-content:flex-end;align-items:center;gap:5px}
+.pbtns button{display:grid;place-items:center;width:36px;height:32px;border-radius:8px;border:1.5px solid #1F4E79;background:#fff;color:#1F4E79;cursor:pointer;position:relative;padding:0}
+.pbtns button svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+.pbtns button.play{width:46px;height:38px;background:#1F4E79;color:#fff}
+.pbtns button.on{background:#FFD54F}
+.pbtns button:disabled{opacity:.35;cursor:not-allowed}
+.pbtns button small{position:absolute;bottom:-1px;right:1px;font-size:9px;font-weight:700}
+.pbtns button.flash,.pbtns button.pulse{animation:tmPulse .6s infinite alternate}
+.pbtns button.win{background:#1D9E75;border-color:#0d5e44;color:#fff;animation:winGlow .7s infinite alternate}
+@keyframes winGlow{from{box-shadow:0 0 0 0 rgba(29,158,117,.9)}to{box-shadow:0 0 14px 6px rgba(255,213,79,.9)}}
+.ptime{font-size:12px;font-weight:700;color:#1F4E79;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:4px;margin-right:4px;font-variant-numeric:tabular-nums}
+/* rappel des éléments disponibles */
+.rest{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:4;background:rgba(255,255,255,.93);border:1.5px solid #FFD54F;border-radius:10px;padding:8px 10px;font-size:12.5px;min-width:150px;box-shadow:0 4px 14px rgba(31,78,121,.15)}
+.rest h4{margin:0 0 4px;font-size:12px;color:#1F4E79;text-transform:uppercase;letter-spacing:.03em}
+.rest div{display:flex;justify-content:space-between;gap:10px;padding:1px 0}.rest b{color:#1F4E79}.rest .zero b{color:#d01f1f}.rest .inf b{color:#15803d}
+/* infobulle illustrée des fixations */
+.ftip{position:fixed;z-index:9500;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:8px 10px;width:250px;pointer-events:none;font-size:12.5px;line-height:1.4}
+.ftip svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.ftip b{color:#1F4E79}
+
+.mcard .newb{font-style:normal;background:#E24B4A;color:#fff;border-radius:8px;padding:0 6px;margin-left:6px;font-size:10px;letter-spacing:.03em;text-transform:uppercase}
+.mcard.new{border-color:#E24B4A}
+
 </style>
 </head>
 <body>
@@ -334,7 +371,7 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
   <div class="wrap">
     <div>
       <h1><span class="brand">Simul’ Stabilité</span> — Contreventement et stabilité d’un bâtiment</h1>
-      <p>Bâtiment filaire en 3D, poussée à la souris, vent, séisme, câbles, diagonales, liens, panneaux, murs maçonnés, ouvertures, ancrages, destruction réaliste et vent Eurocode — J.Pineau + Claude · Beta v1.1</p>
+      <p>Bâtiment filaire en 3D, poussée à la souris, vent, séisme, câbles, diagonales, liens, panneaux, murs maçonnés, ouvertures, ancrages, destruction réaliste et vent Eurocode — J.Pineau + Claude · Beta v1.2</p>
     </div>
     <div class="hdr-actions">
       <button class="guide-btn" id="homeBtn" type="button">Accueil</button>
@@ -364,6 +401,7 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
         <div class="row"><label for="i-pdeg">Pente</label><div class="pente"><div class="unit"><input id="i-pdeg" type="number" min="3" max="60" step="0.5"><em>°</em></div><div class="unit"><input id="i-ppct" type="number" min="5" max="173" step="1"><em>%</em></div></div></div>
         <button class="btn sm" id="b-perso" type="button">Personnaliser : entraxes, hauteurs, plan, porte-à-faux…</button>
         <div class="hint" id="persoInfo"></div>
+        <button class="btn ghost sm" id="b-reset" type="button">Réinitialiser le bâtiment (valeurs par défaut)</button>
       </div>
 
       <div class="blk">
@@ -420,9 +458,15 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
         <div class="hint" id="toolHint"></div>
         <div class="opt" id="optMur" hidden><div class="row"><label for="i-murmat">Matériau</label><select id="i-murmat"><option value="parpaing">Parpaing 20 cm</option><option value="banche">Béton banché 18 cm</option></select></div><div class="row"><label for="i-murext">Étendue</label><select id="i-murext"><option value="case">Ce rectangle</option><option value="niveau">Toute la file, ce niveau</option><option value="file">Toute la file, tous niveaux</option></select></div></div>
         <div class="opt" id="optOuv" hidden><div class="row"><label for="i-ouvtype">Type</label><select id="i-ouvtype"><option value="fenetre">Fenêtre</option><option value="porte">Porte</option><option value="baie">Grande baie / porte de garage</option></select></div></div>
-        <div class="row"><label for="i-cible">Cibler</label><select id="i-cible"><option value="tous">Tous les plans</option><option value="mur">Murs et portiques</option><option value="plancher">Planchers</option><option value="versant">Versants et combles</option></select></div>
         <label class="ck lasso"><input type="checkbox" id="c-lasso"> Sélection au lasso<small>(ou Ctrl + glisser)</small></label>
         <div class="btns"><button class="btn ghost sm" id="b-undo" type="button" title="Ctrl+Z">↶ Annuler</button><button class="btn ghost sm" id="b-clear" type="button">Retirer tous les contreventements</button></div>
+          </div>
+        </div>
+        <div class="tmenu" id="cmenu">
+          <button class="tmicon" id="cmicon" type="button" aria-label="Où poser l’outil"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg><b>Poser sur : <span id="cmcur">tout</span></b><i>▸</i></button>
+          <div class="tmpanel narrow"><h3>Où poser l’outil<button class="q" type="button" data-q="outils">?</button></h3>
+            <div class="clist" id="clist"><button type="button" data-c="tous" class="on">Tous les plans</button><button type="button" data-c="mur">Murs et portiques</button><button type="button" data-c="plancher">Planchers</button><button type="button" data-c="versant">Versants et combles</button></div>
+            <div class="hint">Les clics et le lasso ne visent que ces plans : pratique pour atteindre un mur caché derrière un plancher.</div>
           </div>
         </div>
         <div class="tmenu lmenu" id="lmenu">
@@ -430,11 +474,24 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
           <div class="tmpanel"><h3>Légende</h3><div class="legend" id="legend"></div></div>
         </div>
         </div>
+        <div class="rest" id="rest" hidden></div>
+        <div class="player" id="player">
+          <div class="ptrack" id="ptrack" title="Glissez pour revoir la simulation"><div class="pfill" id="pfill"></div><div class="pmarks" id="pmarks"></div><div class="pstart" title="Début : le seul moment où l’on peut modifier le bâtiment"></div><div class="pknob" id="pknob"></div></div>
+          <div class="pbtns">
+            <span class="ptime" id="ptime"></span>
+            <button type="button" id="p-start" title="Retour au début : reconstruire (seul moment où l’on peut modifier le bâtiment)"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></svg></button>
+            <button type="button" id="p-rew" title="Retour arrière"><svg viewBox="0 0 24 24"><path d="M12 6 3 12l9 6zM21 6l-9 6 9 6z" fill="currentColor"/></svg></button>
+            <button type="button" id="p-play" class="play" title="Lancer / pause (barre d’espace)"><svg viewBox="0 0 24 24"><path id="p-playico" d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
+            <button type="button" id="p-ff" title="Avance rapide : change la vitesse"><svg viewBox="0 0 24 24"><path d="M3 6l9 6-9 6zM12 6l9 6-9 6z" fill="currentColor"/></svg><small id="p-spd">×1</small></button>
+            <button type="button" id="p-next" title="Avancer"><svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M18 5v14"/></svg></button>
+          </div>
+        </div>
+        <div class="ftip" id="ftip" hidden></div>
         <svg class="lassosvg" id="lassoSvg"><polygon id="lassoPoly"/></svg>
         <div class="lbls" id="lbls"></div>
         <div class="status-pill" id="pill"></div>
         <div class="tip" id="tip" hidden></div>
-        <div class="help" id="vhelp">Clic gauche glissé dans le vide : tourner · clic droit ou Maj : déplacer · molette : zoom · Ctrl + glisser : lasso</div>
+        <div class="help" id="vhelp">Clic gauche glissé dans le vide : tourner · clic droit ou Maj : déplacer · molette : zoom · bouton du milieu : plan suivant sous la souris · Ctrl + glisser : lasso</div>
       </div>
       <div class="ctrl">
         <div class="cg" id="g-vent">
@@ -459,11 +516,6 @@ button.q:hover,button.q[aria-expanded="true"]{background:var(--color-info);color
           <div class="sl"><label for="i-freq">Fréquence dominante <b id="o-freq"></b></label><input id="i-freq" type="range" min="0.3" max="8" step="0.1"></div>
           <div class="sl"><label for="i-sig">Signal<button class="q" type="button" data-q="resonance">?</button></label><select id="i-sig"><option value="alea">Séisme (secousses irrégulières)</option><option value="sinus">Sinus à fréquence fixe</option><option value="balayage">Balayage 0,3 → 8 Hz (résonance)</option></select></div>
           <div class="sl"><label for="i-sdir">Direction</label><select id="i-sdir"><option value="x">Long pan (1 → n)</option><option value="z">Pignon (A → B)</option><option value="xz" selected>Les deux</option></select></div>
-        </div>
-        <div class="cg acts">
-          <button class="btn" id="b-rebuild" type="button">⟳ Reconstruire</button>
-          <button class="btn ghost" id="b-reset" type="button">Réinitialiser</button>
-          <div class="seg" id="s-time"><button data-v="pause" aria-label="Pause">❚❚</button><button data-v="0.25">Ralenti</button><button data-v="1">Normal</button></div>
         </div>
       </div>
       <div class="blk lexblk">
@@ -902,6 +954,11 @@ function genBatiment(P) {
     if (new Set(ns.filter(x => x != null)).size !== 4 - miss) return;
     const c = Object.assign({ key, n: ns, type, label }, extra || {});
     if (miss) { c.ghost = ns.indexOf(null); c.out = null; c.ext = false; }
+    // porte-à-faux : un poteau de la case est retiré à ce niveau → pas de panneau (liens, câbles et barres seulement)
+    if ((type === 'mur' || type === 'refend') && c.lvl != null) {
+      const v = c.plane === 'X' ? [[c.i, c.j], [c.i + 1, c.j]] : [[c.i, c.j], [c.i, c.j + 1]];
+      if (miss || v.some(([a, b]) => rm[`${c.lvl}_${a}_${b}`])) c.paf = true;
+    }
     cells.push(c);
   };
   const exists = (i, j, k) => idx[`N${i}_${j}_${k}`] != null;
@@ -1166,7 +1223,7 @@ class Sim {
       const ghost = c.ghost != null;
       const diag = [[c.n[0], c.n[2]], [c.n[1], c.n[3]]];
       const Lh = ghost ? 0 : this.d(c.n[0], c.n[1]);
-      if (b.p && !ghost) diag.forEach(([i, j], di) => {
+      if (b.p && !ghost && !c.paf) diag.forEach(([i, j], di) => {
         const L = this.d(i, j), cs = Lh / L;
         const fo = c.ouv ? Math.max(0.1, 1 - 1.4 * PHY.ouvertures[c.ouv].r) : 1;
         const k = PHY.panneau.kLin * Lh / (2 * cs * cs) * fo, cap = PHY.panneau.vLin * Lh / (2 * cs) * fo;
@@ -1179,8 +1236,9 @@ class Sim {
         keep({ t: 'lien', i: g.a, j: g.b, node: g.j, L0: g.dd, a: g.lev * g.lev / kTh, lev: g.lev, lever: g.lever, d: g.d, capT: Ll.T, capC: Ll.C, cell: ci, corner: k, bkey: c.key + ':l' + k });
       });
       (b.d || []).forEach((ty, di) => {
-        if (!ty || ghost) return;
-        const [i, j] = diag[di], L = this.d(i, j);
+        const [i, j] = diag[di];
+        if (!ty || i == null || j == null) return; // case incomplète : seule la diagonale entre les 3 nœuds réels
+        const L = this.d(i, j);
         if (ty === 'cable') keep({ t: 'cable', i, j, L0: L, a: L / PHY.cable.EA, capT: PHY.cable.T, capC: 0, cell: ci, di, bkey: c.key + ':' + di });
         else {
           const B = PHY.diag, A = B.b * B.h, I = B.h * B.b ** 3 / 12;
@@ -2062,7 +2120,7 @@ const DEF = { niv: 1, ex: [4, 4, 4], ez: [8], hs: [3, 3, 3], toit: '2p', pente: 
 const defP = () => JSON.parse(JSON.stringify(DEF));
 const KEY = 'simul-stabilite_etat';
 let P = defP(), BR = {}, JOV = {};
-const U = { tool: 'pousser', cible: 'tous', zones: true, real: true, eff: true, gc: true, bard: true, amp: 10, speed: 1, paused: false };
+const U = { tool: 'pousser', cible: 'tous', zones: true, real: true, eff: true, gc: true, bard: true, amp: 10, speed: 1, paused: true };
 const VENT = { on: false, dir: 270, v: 100, raf: true, ramp: 0, adv: false, terr: 'IIIa' };
 const SEI = { on: false, t0: 0, ag: 1.1, f: 2.5, sig: 'alea', dir: 'xz', D: 20 };
 const ROSE = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
@@ -2084,11 +2142,11 @@ function rebuild() {
   for (const k in JOV) if (!nk.has(k)) delete JOV[k];
   sim = new Sim(M, { bracing: BR, jointsOv: JOV, liaison: P.liaison, pied: P.pied, ancrage: P.ancrage, fixToit: P.fixToit, imperf: P.imperf, amort: 2, plan2d: !!P.seule });
   sim.groundAt = groundAt;
-  SEI.on = false; SEI.t0 = 0; syncBtns();
+  SEI.on = false; SEI.t0 = 0; if (typeof tlClear === 'function') { tlClear(); if (!EPR) U.paused = true; } syncBtns();
   buildScene(); diagnostic(); save();
 }
-function majContreventement() { sim.setBracing(BR); buildBracingMeshes(); diagnostic(); save(); }
-function majLiaisons() { sim.o.liaison = P.liaison; sim.o.pied = P.pied; sim.o.ancrage = P.ancrage; sim.o.fixToit = P.fixToit; sim.setAncrage(); sim.o.jointsOv = JOV; sim.setJoints(); diagnostic(); save(); }
+function majContreventement() { tlClear(); sim.setBracing(BR); buildBracingMeshes(); diagnostic(); save(); }
+function majLiaisons() { tlClear(); sim.o.liaison = P.liaison; sim.o.pied = P.pied; sim.o.ancrage = P.ancrage; sim.o.fixToit = P.fixToit; sim.setAncrage(); sim.o.jointsOv = JOV; sim.setJoints(); diagnostic(); save(); }
 function pushUndo() { undo.push(JSON.stringify({ BR, JOV })); if (undo.length > 60) undo.shift(); }
 
 /* ---------- Séisme : déplacement du sol ---------- */
@@ -2297,6 +2355,11 @@ function buildBracingMeshes() {
   const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Math.max(1, G.panCells.length) * 24), 3));
   G.panE = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x2b7bb9 }));
   G.pan.frustumCulled = G.panE.frustumCulled = false; G.pan.renderOrder = 2; root.add(G.pan); root.add(G.panE);
+  // liseré bleu épais collé contre les bois, pour bien voir les panneaux superposés
+  if (G.panB) { root.remove(G.panB); G.panB.geometry.dispose(); G.panB.material.dispose(); }
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Math.max(1, G.panCells.length) * 72), 3));
+  G.panB = new THREE.Mesh(bg, new THREE.MeshBasicMaterial({ color: 0x1f6fb5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+  G.panB.frustumCulled = false; root.add(G.panB);
   realBracing();
 }
 
@@ -2422,7 +2485,11 @@ function draw(t) {
     tri.forEach((v, m) => { for (let a = 0; a < 3; a++) { pa[j * 18 + m * 3 + a] = broke ? 0 : v[a]; pc[j * 18 + m * 3 + a] = col[a]; } });
     const ed = [q[0], q[1], q[1], q[2], q[2], q[3], q[3], q[0]];
     ed.forEach((v, m) => { for (let a = 0; a < 3; a++) ea[j * 24 + m * 3 + a] = broke ? 0 : v[a]; });
+    const cen = [0, 1, 2].map(a => (q[0][a] + q[1][a] + q[2][a] + q[3][a]) / 4), BW = 0.07, nB = q.map(v => { const d = Math.hypot(cen[0] - v[0], cen[1] - v[1], cen[2] - v[2]) || 1, s = Math.min(0.45, BW * 1.41 / d); return [0, 1, 2].map(a => v[a] + (cen[a] - v[a]) * s); });
+    const ba = G.panB.geometry.attributes.position.array;
+    for (let e = 0; e < 4; e++) { const o0 = q[e], o1 = q[(e + 1) % 4], i0 = nB[e], i1 = nB[(e + 1) % 4]; [o0, o1, i1, o0, i1, i0].forEach((v, m) => { for (let a = 0; a < 3; a++) ba[j * 72 + e * 18 + m * 3 + a] = broke ? 0 : v[a]; }); }
   });
+  G.panB.geometry.attributes.position.needsUpdate = true;
   G.pan.geometry.attributes.position.needsUpdate = true; G.pan.geometry.attributes.color.needsUpdate = true; G.panE.geometry.attributes.position.needsUpdate = true;
   // murs et ouvertures
   { const pa = G.murs.geometry.attributes.position.array, pc = G.murs.geometry.attributes.color.array, ea = G.ouvE.geometry.attributes.position.array, fa = G.ouvF.geometry.attributes.position.array;
@@ -2538,12 +2605,17 @@ function cellOk(c) {
   if (U.cible === 'versant') return c.type === 'versant' || c.type === 'comble';
   return c.type === U.cible;
 }
+// plans sous la souris, du plus proche au plus lointain ; le bouton du milieu fait passer au plan suivant
+const PICK = { k: 0, x: -99, y: -99, n: 0 };
 function pickCell(e) {
-  ndc(e); ray.setFromCamera(mouse, cam);
-  const hits = ray.intersectObject(G.pick, false);
+  const [sx, sy] = ndc(e); ray.setFromCamera(mouse, cam);
+  const seen = new Set(), list = [];
+  for (const h of ray.intersectObject(G.pick, false)) { const ci = G.pickIdx[Math.floor(h.faceIndex / 2)]; if (seen.has(ci) || !cellOk(M.cells[ci])) continue; seen.add(ci); list.push(h); }
+  if (Math.hypot(sx - PICK.x, sy - PICK.y) > 8) { PICK.k = 0; PICK.x = sx; PICK.y = sy; }
+  PICK.n = list.length;
+  const hits = list.length ? [list[PICK.k % list.length]] : [];
   for (const h of hits) {
     const ci = G.pickIdx[Math.floor(h.faceIndex / 2)], c = M.cells[ci];
-    if (!cellOk(c)) continue;
     // diagonale la plus proche du point cliqué
     const q = cellPts(c).map(v => new THREE.Vector3(...v));
     const dseg = (a, b) => { const ab = b.clone().sub(a), t = Math.max(0, Math.min(1, h.point.clone().sub(a).dot(ab) / ab.lengthSq())); return a.clone().add(ab.multiplyScalar(t)).distanceTo(h.point); };
@@ -2586,10 +2658,19 @@ function applyTool(hit) {
   pushUndo();
   const t = U.tool;
   if (P.murs[hit.c.key] && t !== 'gomme') { undo.pop(); showTip('Mur maçonné : pas de panneau, câble, diagonale ni lien dedans. Retirez d’abord le mur (gomme ou outil Mur).'); return; }
-  if (hit.c.ghost != null && (t === 'cable' || t === 'bois' || t === 'panneau')) { undo.pop(); showTip('Rectangle incomplet (poteau retiré) : seul un lien est possible ici'); return; }
-  if (t === 'lien') { if (!lg) { showTip('Pas de lien possible dans ce coin'); return; } b.l[hit.ck] = !b.l[hit.ck]; }
-  else if (t === 'panneau') b.p = !b.p;
-  else if (t === 'cable' || t === 'bois') b.d[hit.di] = b.d[hit.di] === t ? null : t;
+  if (t === 'panneau' && (hit.c.paf || hit.c.ghost != null)) { undo.pop(); showTip('Porte-à-faux : pas de panneau sous un poteau retiré. Liens, câbles ou diagonales bois seulement.'); return; }
+  if ((t === 'cable' || t === 'bois') && hit.c.ghost != null) { // case incomplète : une seule diagonale possible, entre les 3 nœuds réels
+    const ok = [0, 1].filter(d => hit.c.n[d] != null && hit.c.n[d + 2] != null); if (!ok.length) { undo.pop(); return; } hit.di = ok[0];
+  }
+  const autre = (k) => { // un seul système par rectangle : panneau, liens ou diagonales
+    const avant = { p: b.p, d: !!(b.d[0] || b.d[1]), l: b.l.some(x => x) };
+    if (k !== 'p') b.p = false; if (k !== 'd') b.d = [null, null]; if (k !== 'l') b.l = [false, false, false, false];
+    const nom = { p: 'le panneau', d: 'les diagonales', l: 'les liens' }, out = Object.keys(avant).filter(x => x !== k && avant[x]);
+    if (out.length) showTip(`Un seul système par rectangle : ${out.map(x => nom[x]).join(' et ')} ${out.length > 1 ? 'ont été remplacés' : 'a été remplacé' + (out[0] === 'l' || out[0] === 'd' ? 's' : '')}`);
+  };
+  if (t === 'lien') { if (!lg) { showTip('Pas de lien possible dans ce coin'); return; } if (!b.l[hit.ck]) autre('l'); b.l[hit.ck] = !b.l[hit.ck]; }
+  else if (t === 'panneau') { if (!b.p) autre('p'); b.p = !b.p; }
+  else if (t === 'cable' || t === 'bois') { if (b.d[hit.di] !== t) autre('d'); b.d[hit.di] = b.d[hit.di] === t ? null : t; }
   else if (t === 'gomme' && b.l[hit.ck] && lg && hit.dc < Math.max(lg.da, lg.db) * 1.3) b.l[hit.ck] = false;
   else if (t === 'gomme') { if (b.d[hit.di]) b.d[hit.di] = null; else if (b.p) b.p = false; else if (b.d[1 - hit.di]) b.d[1 - hit.di] = null; }
   if (!b.l.some(x => x)) delete b.l;
@@ -2610,17 +2691,20 @@ function applyMany(cells, cornerOk) {
   const t = U.tool;
   if (!LASSO_T.includes(t)) { showTip('Le lasso sert aux contreventements : câble, diagonale bois, lien, panneau ou gomme'); return 0; }
   const corners = c => [0, 1, 2, 3].filter(k => lienGeo(sim.p0, c.n, k, M) && (!cornerOk || cornerOk(c, k)));
-  cells = cells.filter(c => !P.murs[c.key] && (t === 'lien' || t === 'gomme' || c.ghost == null) && (t !== 'lien' || corners(c).length));
+  const dOk = c => [0, 1].filter(d => c.n[d] != null && c.n[d + 2] != null);
+  cells = cells.filter(c => !P.murs[c.key] && (t !== 'panneau' || (c.ghost == null && !c.paf)) && (t !== 'lien' || corners(c).length));
   if (!cells.length) { showTip('Aucun rectangle utilisable dans le lasso'); return 0; }
-  const has = c => { const b = BR[c.key]; if (!b) return false; if (t === 'panneau') return !!b.p; if (t === 'lien') return corners(c).every(k => b.l && b.l[k]); return !!b.d && b.d[0] === t && b.d[1] === t; };
+  const has = c => { const b = BR[c.key]; if (!b) return false; if (t === 'panneau') return !!b.p; if (t === 'lien') return corners(c).every(k => b.l && b.l[k]); return !!b.d && dOk(c).every(d => b.d[d] === t); };
   const off = t === 'gomme' || cells.every(has);
   pushUndo();
   for (const c of cells) {
     if (t === 'gomme') { delete BR[c.key]; continue; }
     const b = BR[c.key] || { p: false, d: [null, null] }; if (!b.d) b.d = [null, null]; if (!b.l) b.l = [false, false, false, false];
+    if (!off) { if (t !== 'panneau') b.p = false; if (t !== 'lien') b.l = [false, false, false, false]; if (t !== 'cable' && t !== 'bois') b.d = [null, null]; } // un seul système par rectangle
     if (t === 'panneau') b.p = !off;
     else if (t === 'lien') for (const k of corners(c)) b.l[k] = !off;
-    else b.d = off ? b.d.map(x => x === t ? null : x) : [t, t];
+    else if (off) b.d = b.d.map(x => x === t ? null : x);
+    else { b.d = [null, null]; for (const d of dOk(c)) b.d[d] = t; }
     if (!b.l.some(x => x)) delete b.l;
     if (!b.p && !b.d[0] && !b.d[1] && !b.l) delete BR[c.key]; else BR[c.key] = b;
   }
@@ -2640,28 +2724,36 @@ function nodeNom(k) { const n = M.nodes[k]; if (n.toit) return n.faite ? `Faîta
 const tip = $('tip'); let tipT;
 function showTip(txt, x, y) { tip.textContent = txt; tip.hidden = false; if (x != null) { tip.style.left = x + 'px'; tip.style.top = y + 'px'; } clearTimeout(tipT); tipT = setTimeout(() => tip.hidden = true, x != null ? 4000 : 1800); }
 cv.addEventListener('contextmenu', e => e.preventDefault());
+// pas de défilement automatique du navigateur avec le bouton du milieu
+for (const t of ['mousedown', 'auxclick', 'mouseup']) $('vbox').addEventListener(t, e => { if (e.button === 1) e.preventDefault(); });
 cv.addEventListener('pointerdown', e => {
   cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   if (ptrs.size === 2) { drag = { pinch: dist2() , r: ORB.r }; PUSH.k = -1; PUSH.f = null; return; }
   const [sx, sy] = ndc(e);
+  if (e.button === 1) { // bouton du milieu : plan suivant sous la souris
+    e.preventDefault(); ptrs.delete(e.pointerId);
+    if (U.tool !== 'pousser' && U.tool !== 'liaison') { PICK.k++; hover(e, sx, sy); const h = pickCell(e); if (h && PICK.n > 1) showTip(`Plan ${PICK.k % PICK.n + 1} / ${PICK.n} : ${h.c.label}`, sx + 14, sy + 14); }
+    return;
+  }
   if (e.button === 0 && !e.shiftKey && !EPR) {
     if (U.tool === 'pousser') {
       const k = nearestNode(sx, sy);
       if (k >= 0) {
         const p = new THREE.Vector3(sim.p[3 * k], sim.p[3 * k + 1], sim.p[3 * k + 2]);
         const n = new THREE.Vector3(); cam.getWorldDirection(n);
-        if (MISON) misEvent('push'); PUSH.k = k; PUSH.plane = new THREE.Plane().setFromNormalAndCoplanarPoint(n, new THREE.Vector3(...DP(k))); PUSH.base = p; PUSH.disp0 = new THREE.Vector3(...DP(k)); PUSH.tgt = PUSH.disp0.clone(); PUSH.f = [0, 0, 0];
+        if (MISON) misEvent('push'); tlBranch(); U.paused = false; PUSH.k = k; PUSH.plane = new THREE.Plane().setFromNormalAndCoplanarPoint(n, new THREE.Vector3(...DP(k))); PUSH.base = p; PUSH.disp0 = new THREE.Vector3(...DP(k)); PUSH.tgt = PUSH.disp0.clone(); PUSH.f = [0, 0, 0];
         drag = { push: true }; hist.length = 0; return;
       }
     } else if (U.tool === 'liaison') {
-      const k = nearestNode(sx, sy); if (k >= 0) { cycleJoint(k); drag = { none: true }; return; }
+      const k = nearestNode(sx, sy); if (k >= 0) { if (editRefus()) { drag = { none: true }; return; } cycleJoint(k); drag = { none: true }; return; }
     } else if (e.ctrlKey || e.metaKey || U.lasso) {
+      if (pickCell(e) && editRefus()) { drag = { none: true }; return; }
       drag = { lasso: [[sx, sy]], hit: pickCell(e) }; return;
     } else {
-      const h = pickCell(e); if (h) { misApply(h); drag = { none: true }; return; }
+      const h = pickCell(e); if (h) { if (editRefus()) { drag = { none: true }; return; } misApply(h); drag = { none: true }; return; }
     }
   }
-  drag = { orb: true, pan: e.button === 2 || e.shiftKey || e.button === 1, x: e.clientX, y: e.clientY, th: ORB.th, ph: ORB.ph, tg: ORB.tg.clone() };
+  drag = { orb: true, pan: e.button === 2 || e.shiftKey, x: e.clientX, y: e.clientY, th: ORB.th, ph: ORB.ph, tg: ORB.tg.clone() };
 });
 function dist2() { const a = [...ptrs.values()]; return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); }
 cv.addEventListener('pointermove', e => {
@@ -2692,8 +2784,8 @@ function endPtr(e) {
   if (drag && drag.lasso) {
     const L = drag.lasso, h = drag.hit; $('lassoPoly').setAttribute('points', '');
     const xs = L.map(p => p[0]), ys = L.map(p => p[1]);
-    if (L.length > 3 && Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) > 10) misLasso(lassoCells(L));
-    else if (h) misApply(h);
+    if (L.length > 3 && Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) > 10) { if (!editRefus()) misLasso(lassoCells(L)); }
+    else if (h && !editRefus()) misApply(h);
   }
   if (drag && drag.push) { PUSH.k = -1; PUSH.f = null; hist.length = 0; periodMes = null; }
   if (ptrs.size === 0) drag = null;
@@ -2718,8 +2810,11 @@ function hover(e, sx, sy) {
   cv.style.cursor = h ? 'pointer' : 'default';
   if (!h) { tip.hidden = true; return; }
   const q = cellPts(h.c).map(v => new THREE.Vector3(...v));
-  const mat = new THREE.LineBasicMaterial({ color: 0xffb300, depthTest: false });
+  const mat = new THREE.LineBasicMaterial({ color: 0xffc400, depthTest: false });
   G.ghost.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(q), mat));
+  const cen = q.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(0.25), q2 = q.map(v => v.clone().lerp(cen, 0.025));
+  G.ghost.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(q2), mat));
+  G.ghost.add(new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([q[0], q[1], q[2], q[0], q[2], q[3]]), new THREE.MeshBasicMaterial({ color: 0xffd54f, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthTest: false })));
   const b = BR[h.c.key] || {};
   let act = '';
   if (U.tool === 'mur' || U.tool === 'ouverture') {
@@ -2759,15 +2854,16 @@ let last = performance.now(), simT = 0;
 const hist = []; let periodMes = null;
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (EPR) { eprTick(); draw(now / 1000); hud(); requestAnimationFrame(loop); return; }
-  // rampe du vent
-  VENT.ramp += ((VENT.on ? 1 : 0) - VENT.ramp) * Math.min(1, dt * 0.8);
+  if (EPR) { if (!U.paused) { eprTick(); tlRecord(); } draw(now / 1000); hud(); plUI(); requestAnimationFrame(loop); return; }
   if (REB.on) {
     REB.t += dt / 1.2; const s = Math.min(1, REB.t), e = s * s * (3 - 2 * s);
     for (let k = 0; k < REB.from.length; k++) sim.p[k] = REB.from[k] + (sim.p0[k] - REB.from[k]) * e;
     sim.q.set(sim.p); sim.v.fill(0);
     if (s >= 1) { REB.on = false; sim.repair(); evList = []; lastEv = 0; }
+  } else if (!U.paused && !TL.live) {
+    tlPlay(dt * U.speed * TL.dir);
   } else if (!U.paused) {
+    VENT.ramp += ((VENT.on ? 1 : 0) - VENT.ramp) * Math.min(1, dt * U.speed * 0.8);
     const sdt = dt * U.speed;
     // poussée : ressort entre la souris et le nœud
     if (PUSH.k >= 0 && PUSH.tgt) {
@@ -2778,13 +2874,14 @@ function loop(now) {
       const Fm = f.length(); if (Fm > 150e3) f.multiplyScalar(150e3 / Fm);
       PUSH.f = PUSH.f ? PUSH.f.map((x, i) => x + ([f.x, f.y, f.z][i] - x) * 0.3) : [f.x, f.y, f.z];
     }
+    if (TL.live && !TL.s.length) TL.s.push(tlSnap()); // image du début (point vert)
     forces(sim.t);
     const sub = Math.max(4, Math.round(24 * sdt * 60));
     if (sdt > 0) sim.step(sdt, sub);
-    track();
+    track(); tlRecord();
   }
   draw(now / 1000);
-  hud();
+  hud(); plUI();
   requestAnimationFrame(loop);
 }
 // suivi du déplacement en tête pour mesurer la période propre
@@ -2829,7 +2926,7 @@ function hud() {
   const arr = sim.events.length && sim.events[0].lift != null && sim.lifted.some((l, k) => l && sim.dep(k)[1] > 0.05); // le premier maillon qui a lâché est l'ancrage au sol
   if (arr) { st = 'Murs arrachés du sol'; cls = 'ko'; txt = 'La toiture tient sur les murs, mais les murs ne tiennent pas au sol : le bâtiment se soulève et bascule d’un bloc. Il faut des ancrages plus résistants (équerres renforcées, ancrages d’about) : chaque maillon de la chaîne, de la toiture aux fondations, doit tenir.'; }
   else if (envol) { st = 'Toiture arrachée'; cls = 'ko'; txt = 'Le vent a soulevé la toiture et arraché ses liaisons.' + (Object.keys(P.ouv).length ? ' Une ouverture face au vent met le bâtiment en pression : la toiture est poussée par-dessous et aspirée par-dessus.' : VENT.adv ? ' L’arrachement part des rives et de l’égout au vent (zones F et G), les plus aspirées, puis la toiture se déchire de proche en proche.' : ' La toiture est aspirée par-dessus : ses fixations sur les murs n’ont pas suffi.'); }
-  else if (ruine || maxDep > 0.5) { st = 'Effondrement'; cls = 'ko'; txt = 'Le bâtiment est devenu un mécanisme : il s’effondre comme un château de cartes. Ajoutez des contreventements puis Reconstruire.'; }
+  else if (ruine || maxDep > 0.5) { st = 'Effondrement'; cls = 'ko'; txt = 'Le bâtiment est devenu un mécanisme : il s’effondre comme un château de cartes. Revenez au début (⏮), ajoutez des contreventements, puis relancez (▶).'; }
   else if (rupt) { st = 'Endommagé'; cls = 'mid'; txt = 'Des éléments ont cédé. Le bâtiment tient encore mais a perdu de la raideur.'; }
   else if (maxDep > Ht / 150) { st = 'Très déformé'; cls = 'mid'; txt = `Le déplacement en tête dépasse h/150 (${fmt(Ht / 150 * 100)} cm) : trop souple.`; }
   else { st = 'Stable'; cls = 'ok'; txt = PUSH.k >= 0 || VENT.on || SEI.on ? 'Le bâtiment se déforme puis revient : les efforts descendent jusqu’au sol.' : 'Poussez un nœud avec la souris, lancez le vent ou le séisme.'; }
@@ -3023,7 +3120,6 @@ seg('s-ancrage', v => { P.ancrage = v; fillInputs(); majLiaisons(); });
 seg('s-fixtoit', v => { P.fixToit = v; fillInputs(); majLiaisons(); });
 seg('s-couv', v => { P.couv = v; fillInputs(); rebuild(); });
 seg('s-vue', v => frameCam(v));
-seg('s-time', v => { if (v === 'pause') { U.paused = !U.paused; } else { U.paused = false; U.speed = +v; } syncBtns(); });
 function persoTxt() {
   const t = [];
   if (Object.keys(P.off).length) t.push(`${Object.keys(P.off).length} case(s) retirée(s) du plan`);
@@ -3065,7 +3161,6 @@ $('lmicon').addEventListener('click', () => $('lmenu').classList.toggle('open'))
 $('tmenu').addEventListener('change', e => { if (e.target.tagName === 'SELECT') e.target.blur(); });
 $('c-lasso').addEventListener('change', e => { U.lasso = e.target.checked; });
 cv.addEventListener('pointerdown', () => { $('tmenu').classList.remove('open'); $('lmenu').classList.remove('open'); }, true);
-$('i-cible').addEventListener('change', e => U.cible = e.target.value);
 $('b-undo').addEventListener('click', doUndo);
 $('b-clear').addEventListener('click', () => { pushUndo(); BR = {}; JOV = {}; sim.o.jointsOv = JOV; majLiaisons(); majContreventement(); });
 $('c-eff').addEventListener('change', e => { U.eff = e.target.checked; legend(); });
@@ -3111,11 +3206,10 @@ $('i-sdir').addEventListener('change', e => SEI.dir = e.target.value);
 function syncBtns() {
   $('b-vent').classList.toggle('on', VENT.on); $('b-seisme').classList.toggle('on', SEI.on);
   $('b-seisme').querySelector('span').textContent = SEI.on ? 'Arrêter le séisme' : 'Séisme';
-  segOn('s-time', U.paused ? 'pause' : String(U.speed)); rose();
+  rose();
 }
-$('b-rebuild').addEventListener('click', () => { if (EPR) return eprStop(); if (MISON) misEvent('rebuild'); realReset(); SEI.on = false; syncBtns(); PUSH.k = -1; REB.from = Float64Array.from(sim.p); REB.t = 0; REB.on = true; evList = []; lastEv = 0; periodMes = null; });
 $('b-reset').addEventListener('click', () => {
-  P = defP(); BR = {}; JOV = {}; undo = []; VENT.on = false; VENT.dir = 270; VENT.v = 100; SEI.on = false; SEI.sig = 'alea'; $('i-sig').value = 'alea'; U.paused = false; U.speed = 1;
+  P = defP(); BR = {}; JOV = {}; undo = []; VENT.on = false; VENT.dir = 270; VENT.v = 100; SEI.on = false; SEI.sig = 'alea'; $('i-sig').value = 'alea'; U.paused = true; U.speed = 1;
   $('i-vv').value = VENT.v; evList = []; lastEv = 0; periodMes = null;
   fillInputs(); rebuild(); frameCam('3d'); syncBtns(); setTool('pousser');
 });
@@ -3304,6 +3398,172 @@ $('b-planU').addEventListener('click', () => {
   P.off = {}; const nb = P.ex.length, last = P.ez.length - 1; for (let i = 1; i < nb - 1; i++) P.off[i + '_' + last] = 1;
   P.roofMode = 'nefs'; geoChange();
 });
+
+/* =====================================================================
+   LECTEUR : la simulation se regarde comme une vidéo
+   ▶ lance (pause par défaut) · ⏮ retour au début = reconstruire · ⏪ retour arrière
+   ⏩ vitesse · ⏭ avancer (mission suivante, brille quand la mission est réussie)
+   Le bâtiment ne se modifie qu'au début (point vert).
+   ===================================================================== */
+var TL = { s: [], pos: 0, dir: 1, live: true, max: 3000 };
+const SPEEDS = [1, 2, 4, 0.25, 0.5];
+function tlSnap() {
+  return { t: sim.t, p: sim.p.slice(), q: sim.q.slice(), v: sim.v.slice(), w: sim.w.slice(), anchor: sim.anchor.slice(), lifted: sim.lifted.slice(), jb: sim.jointBroken.slice(),
+    Rf: sim.Rf.slice(), Hf: sim.Hf.slice(), ground: sim.ground.slice(), collapsed: sim.collapsed, ev: sim.events.slice(), ramp: VENT.ramp,
+    C: sim.C.map(c => [c.broken, c.why, c.buck, c.f, c.ff, c.peak, c.M]) };
+}
+function tlRestore(S) {
+  const nev = sim.events.length;
+  sim.t = S.t; sim.p.set(S.p); sim.q.set(S.q); sim.v.set(S.v); sim.w.set(S.w); sim.anchor.set(S.anchor); sim.lifted.set(S.lifted); sim.jointBroken.set(S.jb);
+  sim.Rf.set(S.Rf); sim.Hf.set(S.Hf); sim.ground = S.ground.slice(); sim.collapsed = S.collapsed; VENT.ramp = S.ramp;
+  sim.C.forEach((c, i) => { const a = S.C[i]; if (!a) return; [c.broken, c.why, c.buck, c.f, c.ff, c.peak, c.M] = a; });
+  sim.events.length = 0; for (const e of S.ev) sim.events.push(e);
+  if (sim.events.length < nev) { realReset(); RL.evI = 0; evList = []; lastEv = 0; } // on remonte avant une rupture : les débris sont refaits
+}
+function tlClear() { if (!TL) return; TL.s = []; TL.pos = sim ? sim.t : 0; TL.dir = 1; TL.live = true; }
+function tlRecord() {
+  if (!TL.live) return;
+  const L = TL.s[TL.s.length - 1];
+  if (!L || sim.t - L.t >= 0.1 - 1e-9) { if (TL.s.length < TL.max) TL.s.push(tlSnap()); }
+  TL.pos = sim.t;
+}
+function tlHead() { const L = TL.s[TL.s.length - 1]; if (TL.live && (!L || L.t < sim.t - 1e-9)) TL.s.push(tlSnap()); } // fige l'instant présent avant de rejouer
+const tlEnd = () => TL.s.length ? TL.s[TL.s.length - 1].t : sim.t;
+function tlShow(t) { // affiche l'instant t de l'enregistrement (interpolé entre deux images)
+  const S = TL.s; if (!S.length) return;
+  t = Math.max(0, Math.min(tlEnd(), t)); TL.pos = t;
+  let lo = 0, hi = S.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m].t <= t) lo = m; else hi = m; }
+  if (S[hi].t <= t) lo = hi;
+  tlRestore(S[lo]);
+  if (lo < S.length - 1) { const A = S[lo].p, B = S[lo + 1].p, f = (t - S[lo].t) / Math.max(1e-9, S[lo + 1].t - S[lo].t); for (let k = 0; k < A.length; k++) sim.p[k] = A[k] + (B[k] - A[k]) * f; }
+  TL.live = lo === S.length - 1 && TL.dir > 0;
+}
+function tlPlay(d) {
+  tlShow(TL.pos + d);
+  if (TL.dir < 0 && TL.pos <= 0) { TL.dir = 1; U.paused = true; }
+}
+function tlBranch() { // une action pendant la relecture : on repart de cet instant, la suite enregistrée est effacée
+  if (TL.live || !TL.s.length) { TL.dir = 1; return; }
+  let i = 0; while (i < TL.s.length - 1 && TL.s[i + 1].t <= TL.pos) i++;
+  TL.s.length = i + 1; tlRestore(TL.s[i]); TL.pos = TL.s[i].t; TL.live = true; TL.dir = 1;
+  if (SEI.on && SEI.t0 > sim.t) SEI.t0 = sim.t;
+}
+function canEdit() { return !EPR && sim.t < 1e-9; }
+function editRefus() {
+  if (canEdit()) return false;
+  showTip(EPR ? 'Épreuve en cours : attendez la fin ou arrêtez-la (⏮)' : 'On ne modifie le bâtiment qu’au début : cliquez ⏮ (point vert) puis posez vos éléments.');
+  const b = $('p-start'); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 2400);
+  return true;
+}
+function goStart() {
+  if (EPR) return eprStop();
+  PUSH.k = -1; PUSH.f = null; drag = null;
+  if (TL.s.length) { tlHead(); TL.dir = 1; tlShow(0); realReset(); RL.evI = 0; evList = []; lastEv = 0; TL.live = TL.s.length === 1; }
+  else if (sim.t > 0) { const cam0 = { th: ORB.th, ph: ORB.ph, r: ORB.r, tg: ORB.tg.clone() }; rebuild(); Object.assign(ORB, cam0); }
+  U.paused = true; periodMes = null; hist.length = 0;
+}
+function playToggle() {
+  if (EPR) { U.paused = !U.paused; return; }
+  if (U.paused) { if (TL.dir < 0) TL.dir = 1; if (!TL.live && TL.pos >= tlEnd() - 1e-9) TL.live = true; U.paused = false; }
+  else { U.paused = true; tlHead(); }
+}
+function inputChanged() { if (EPR) return; if (sim.t < 1e-9) tlClear(); else tlBranch(); }
+
+/* ---------- Boutons du lecteur ---------- */
+$('p-play').addEventListener('click', playToggle);
+$('p-start').addEventListener('click', goStart);
+$('p-rew').addEventListener('click', () => {
+  if (EPR || !TL.s.length) return;
+  if (TL.dir < 0 && !U.paused) { U.paused = true; return; }
+  tlHead(); TL.dir = -1; TL.live = false; U.paused = false;
+});
+$('p-ff').addEventListener('click', () => { U.speed = SPEEDS[(SPEEDS.indexOf(U.speed) + 1) % SPEEDS.length]; if (TL.dir < 0) TL.dir = 1; if (U.paused && !EPR) playToggle(); });
+$('p-next').addEventListener('click', () => {
+  if (!MISON || !MIS) return;
+  if (PROG.done[MIS.m.id] && MIS.k + 1 < MIS_LIST.length) misLoad(MIS.k + 1);
+  else if (!EPR) eprStart(false);
+});
+// glisser sur la ligne du temps
+let scrub = false;
+function scrubAt(e) { const r = $('ptrack').getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); tlShow(f * plScale()); }
+$('ptrack').addEventListener('pointerdown', e => { if (EPR || !TL.s.length) return; tlHead(); U.paused = true; TL.dir = 1; scrub = true; $('ptrack').setPointerCapture(e.pointerId); scrubAt(e); });
+$('ptrack').addEventListener('pointermove', e => { if (scrub) scrubAt(e); });
+$('ptrack').addEventListener('pointerup', () => { scrub = false; });
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || /INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName) || document.querySelector('.modal-ov:not([hidden])')) return;
+  e.preventDefault(); playToggle();
+});
+// toute action sur le vent ou le séisme pendant la relecture repart de l'instant affiché
+for (const id of ['g-vent', 'g-seisme']) for (const ev of ['click', 'input', 'change']) $(id).addEventListener(ev, e => { if (e.target.closest('button,input,select,svg')) inputChanged(); }, true);
+// réglages qui modifient le bâtiment : seulement au début
+document.addEventListener('click', e => {
+  const t = e.target.closest('#s-liaison button,#s-pied button,#s-ancrage button,#s-fixtoit button,#b-clear,#b-undo');
+  if (t && editRefus()) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !canEdit()) { e.stopPropagation(); e.preventDefault(); editRefus(); } }, true);
+
+const plScale = () => Math.max(tlEnd(), sim.t, 5);
+let plT = 0;
+function plUI() {
+  const now = performance.now(); if (now - plT < 60) return; plT = now;
+  const sc = plScale(), f = Math.min(1, TL.pos / sc) * 100, end = Math.min(1, tlEnd() / sc) * 100;
+  $('pknob').style.left = f + '%'; $('pfill').style.width = end + '%';
+  const ev = (TL.s.length ? TL.s[TL.s.length - 1].ev : sim.events).map(x => x.t).filter(t => t != null);
+  const mk = ev.slice(0, 40).map(t => `<i style="left:${Math.min(100, t / sc * 100)}%"></i>`).join('');
+  if ($('pmarks').dataset.h !== mk) { $('pmarks').innerHTML = mk; $('pmarks').dataset.h = mk; }
+  $('ptime').textContent = `${fmt(TL.pos, 1)} s` + (tlEnd() > 0 ? ` / ${fmt(tlEnd(), 1)} s` : '');
+  const playing = !U.paused && TL.dir > 0;
+  $('p-playico').setAttribute('d', playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z');
+  $('p-play').classList.toggle('pulse', U.paused && !EPR && sim.t < 1e-9 && (VENT.on || SEI.on));
+  $('p-rew').classList.toggle('on', !U.paused && TL.dir < 0); $('p-rew').disabled = !!EPR || TL.s.length < 2;
+  $('p-spd').textContent = '×' + (U.speed < 1 ? (U.speed === 0.25 ? '¼' : '½') : U.speed);
+  $('p-start').classList.toggle('pulse', !EPR && sim.t > 1e-9 && U.paused && !!sim.events.length);
+  const nx = $('p-next'); nx.hidden = !MISON;
+  if (MISON && MIS) { const won = !!PROG.done[MIS.m.id]; nx.classList.toggle('win', won); nx.title = won ? (MIS.k + 1 < MIS_LIST.length ? 'Mission réussie : passer à la suivante' : 'Cycle terminé !') : 'Lancer l’épreuve de la mission'; nx.disabled = !!EPR; }
+  $('ptrack').style.cursor = EPR || !TL.s.length ? 'default' : 'pointer';
+}
+
+/* ---------- Menu « Poser sur » ---------- */
+const CIBLE_NOM = { tous: 'tout', mur: 'murs', plancher: 'planchers', versant: 'versants' };
+$('clist').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  U.cible = b.dataset.c; document.querySelectorAll('#clist button').forEach(x => x.classList.toggle('on', x === b));
+  $('cmcur').textContent = CIBLE_NOM[U.cible]; b.blur(); $('cmenu').classList.remove('open');
+});
+$('cmicon').addEventListener('click', () => $('cmenu').classList.toggle('open'));
+cv.addEventListener('pointerdown', () => $('cmenu').classList.remove('open'), true);
+
+/* ---------- Dessins des fixations (au survol immobile) ---------- */
+const W_ = '#c8955a', ST = 'stroke="#5a3a17" stroke-width="1.2"', MET = 'fill="#9aa5b1" stroke="#475569" stroke-width="1.2"';
+const dalle = '<rect x="0" y="118" width="240" height="32" fill="#d6d3d1" stroke="#78716c"/><text x="8" y="140" font-size="10" fill="#57534e">dalle béton</text>';
+const montant = `<rect x="95" y="8" width="30" height="100" fill="${W_}" ${ST}/><rect x="40" y="104" width="160" height="14" fill="${W_}" ${ST}/><text x="128" y="30" font-size="10" fill="#5a3a17">montant</text><text x="150" y="114" font-size="10" fill="#5a3a17">lisse basse</text>`;
+const vis = (x, y) => `<circle cx="${x}" cy="${y}" r="2" fill="#1e293b"/>`;
+const cheville = (x) => `<rect x="${x - 2}" y="116" width="4" height="22" fill="#475569"/>`;
+const sabl = `<rect x="20" y="70" width="200" height="40" fill="${W_}" ${ST}/><text x="26" y="104" font-size="10" fill="#5a3a17">sablière (haut du mur)</text>`;
+const chev = `<polygon points="60,70 200,20 206,36 66,86" fill="#d09f66" ${ST}/><text x="120" y="34" font-size="10" fill="#5a3a17" transform="rotate(-20 120 34)">chevron porteur</text>`;
+const FIXDRAW = {
+  'ancrage:aucun': ['Murs posés', 'La lisse basse est simplement posée sur la dalle : seuls le poids et le frottement retiennent le mur.', `${dalle}${montant}`],
+  'ancrage:equerres': ['Équerres', 'Petite équerre métallique vissée dans le montant (ou la lisse) et chevillée dans la dalle. ≈ 3 kN de soulèvement par pied.', `${dalle}${montant}<path d="M125 70v46h28v-6h-22V70z" ${MET}/>${vis(128, 80)}${vis(128, 95)}${cheville(144)}`],
+  'ancrage:renf': ['Équerres renforcées', 'Équerre plus haute et plus épaisse, avec raidisseur, davantage de vis et une cheville plus forte. ≈ 10 kN par pied.', `${dalle}${montant}<path d="M125 45v71h40v-8h-32V45z" ${MET}/><path d="M133 92l24 16" stroke="#475569" stroke-width="3"/>${vis(128, 55)}${vis(128, 70)}${vis(128, 85)}${vis(128, 100)}${cheville(150)}${cheville(160)}`],
+  'ancrage:about': ['Ancrage d’about (« hold-down »)', 'Grande pièce en acier clouée sur toute la hauteur du montant d’extrémité, tenue par une tige filetée scellée dans le béton. ≈ 40 kN par pied.', `${dalle}${montant}<path d="M125 20v84h22V20z" ${MET}/>${[30, 42, 54, 66, 78, 90].map(y => vis(129, y)).join('')}<rect x="136" y="96" width="5" height="48" fill="#334155"/><rect x="130" y="94" width="17" height="5" fill="#475569"/>`],
+  'fixToit:pointes': ['Pointes', 'Le chevron est cloué en biais (« pointes lancées ») dans la sablière. ≈ 6 kN par chevron : la toiture part vite en dépression.', `${sabl}${chev}<path d="M98 66l18 22M132 54l-12 30" stroke="#1e293b" stroke-width="2.2"/>`],
+  'fixToit:equerres': ['Équerres', 'Une équerre métallique de chaque côté du chevron, vissée dans le chevron et dans la sablière. ≈ 15 kN par chevron.', `${sabl}${chev}<path d="M110 60v-14l8 -3v32h22v6h-30z" ${MET}/>${vis(114, 58)}${vis(130, 75)}`],
+  'fixToit:feuillards': ['Feuillards', 'Bande d’acier perforée qui passe par-dessus le chevron et descend se clouer sur le mur. ≈ 35 kN par chevron.', `${sabl}${chev}<path d="M104 112V68q0-6 6-8l14-5q6-2 6 4v53" fill="none" stroke="#64748b" stroke-width="6"/>${[80, 92, 104].map(y => vis(104, y) + vis(130, y)).join('')}`]
+};
+let ftT = null;
+function ftHide() { clearTimeout(ftT); $('ftip').hidden = true; }
+document.querySelectorAll('#s-ancrage button,#s-fixtoit button').forEach(b => {
+  const key = (b.parentNode.id === 's-ancrage' ? 'ancrage:' : 'fixToit:') + b.dataset.v, d = FIXDRAW[key]; if (!d) return;
+  const show = e => {
+    ftHide();
+    ftT = setTimeout(() => {
+      const t = $('ftip'); t.innerHTML = `<svg viewBox="0 0 240 150">${d[2]}</svg><b>${d[0]}</b><br>${d[1]}`; t.hidden = false;
+      const r = b.getBoundingClientRect(); t.style.left = Math.max(8, Math.min(window.innerWidth - 262, r.left)) + 'px';
+      t.style.top = (r.top - t.offsetHeight - 8 > 8 ? r.top - t.offsetHeight - 8 : r.bottom + 8) + 'px';
+    }, 550);
+  };
+  b.addEventListener('mouseenter', show); b.addEventListener('mousemove', e => { if ($('ftip').hidden) show(e); }); b.addEventListener('mouseleave', ftHide); b.addEventListener('click', ftHide);
+});
 /* Missions : données générées depuis la conception (missions.py, extra.py) */
 const MIS_LIST = [
 {
@@ -3393,11 +3653,11 @@ true
 ],
 "guide": [
 {
-"t": "Prenez l’outil Pousser (la main) et tirez la tête d’un poteau vers la gauche ou la droite : le cadre se couche.",
+"t": "Prenez l’outil Pousser (la main) et tirez la tête d’un poteau vers la gauche ou la droite : la simulation démarre et le cadre se couche.",
 "k": "push"
 },
 {
-"t": "Cliquez « ⟳ Reconstruire », sous la 3D, pour le remettre debout.",
+"t": "Cliquez ⏮ (en bas à droite de la 3D) : retour au début, le cadre est reconstruit. C’est le seul moment où l’on peut le modifier.",
 "k": "rebuild"
 },
 {
@@ -3516,7 +3776,7 @@ true
 "k": "push"
 },
 {
-"t": "Reconstruire, puis posez le second câble sur l’autre diagonale : une croix.",
+"t": "Revenez au début (⏮), puis posez le second câble sur l’autre diagonale : une croix.",
 "k": "n:cable:2"
 },
 {
@@ -5408,14 +5668,21 @@ null
    (le mode Libre n'est pas modifié : toutes les règles ne jouent que si MISON)
    ===================================================================== */
 const MKEY = 'simul-stabilite_missions';
-let PROG = { done: {}, all: false };
-try { const s = JSON.parse(localStorage.getItem(MKEY) || 'null'); if (s && s.done) PROG = Object.assign(PROG, s); } catch (e) { }
-function saveProg() { try { localStorage.setItem(MKEY, JSON.stringify(PROG)); } catch (e) { } }
+/* Progression du stagiaire : rangée par identifiant de mission (I1, M1… jamais renommés), indépendante de la version du logiciel.
+   known = missions que ce stagiaire a déjà vues : une mission ajoutée plus tard apparaît « Nouvelle ». */
+let PROG = { v: 2, done: {}, all: false, known: null };
+try { const s = JSON.parse(localStorage.getItem(MKEY) || 'null'); if (s && typeof s === 'object') PROG = Object.assign(PROG, s, { done: Object.assign({}, s.done || {}) }); } catch (e) { }
+if (!Array.isArray(PROG.known)) PROG.known = MIS_LIST.map(m => m.id); // première fois avec ce système : rien n'est « nouveau »
+PROG.v = 2;
+function saveProg() { try { const s = JSON.parse(localStorage.getItem(MKEY) || 'null'); if (s && s.done) for (const id in s.done) if (!PROG.done[id] && !PROG.raz) PROG.done[id] = s.done[id]; delete PROG.raz; localStorage.setItem(MKEY, JSON.stringify(PROG)); } catch (e) { } }
+saveProg();
+const misNew = m => !PROG.known.includes(m.id) && !PROG.done[m.id];
 const misF = s => new Function('c', 'return (' + s + ');');
 let MIS = null; // { m, k, et, ind, sol, res }
 const misNom = m => m.bloc === 0 ? 'Initiation ' + m.id.slice(1) : 'Mission ' + m.num;
 const BLOCS = ['Initiation · le triangle et les premiers outils', 'Bloc 1 · Stabilité de base', 'Bloc 2 · Vent', 'Bloc 3 · Séisme'];
-const misUnlocked = k => PROG.all || k === 0 || !!PROG.done[MIS_LIST[k - 1].id];
+// débloquée si déjà réussie, ou si le stagiaire est allé au moins jusqu'à la précédente (une mission insérée plus tard ne bloque pas la suite)
+const misUnlocked = k => { if (PROG.all || k === 0 || PROG.done[MIS_LIST[k].id]) return true; let last = -1; MIS_LIST.forEach((m, i) => { if (PROG.done[m.id]) last = i; }); return k <= last + 1; };
 const misEt = () => MIS.m.etapes[MIS.et];
 const misTools = () => misEt().tools || MIS.m.tools;
 const NOMS = { panneau: ['panneau', 'panneaux'], cable: ['câble', 'câbles'], bois: ['diagonale bois', 'diagonales bois'], lien: ['lien', 'liens'], total: ['élément', 'éléments'] };
@@ -5464,6 +5731,7 @@ function misLoad(k) {
   const m = MIS_LIST[k];
   MIS = { m, k, et: 0, ind: 0, sol: false, res: [], msg: '', g: 0, ev: new Set() };
   misSetup(m); misApplyUI(); misUI();
+  if (!PROG.known.includes(m.id)) { PROG.known.push(m.id); saveProg(); }
   if (k === 0 && !PROG.seen) { PROG.seen = 1; saveProg(); setTimeout(() => misPop('Bienvenue dans les missions', WELCOME), 300); }
   if (!misTools().includes(U.tool)) setTool('pousser');
 }
@@ -5486,12 +5754,12 @@ function libreLoad() {
 function misQuit() {
   if (EPR) eprStop();
   if (!MISON) return;
-  MISON = false; MIS = null; $('tmicon').classList.remove('pulse');
+  MISON = false; MIS = null; $('tmicon').classList.remove('pulse'); $('rest').hidden = true;
   libreLoad(); VENT.on = false; SEI.on = false;
   misApplyUI(); fillInputs(); rebuild(); frameCam('3d'); syncBtns(); evList = []; lastEv = 0;
 }
 
-const WELCOME = '<p><b>Comment ça marche :</b></p><ul style="margin:4px 0;padding-left:18px;line-height:1.5"><li><b>Au-dessus de la 3D</b> : la mission, son guide pas à pas (les étapes se cochent toutes seules), les contraintes et le bouton « Lancer l’épreuve ».</li><li><b>En haut à gauche de la 3D</b> : l’icône « Outils ». Survolez-la : le menu s’ouvre (pousser, câble, diagonale, lien, panneau, gomme). Les outils grisés sont verrouillés.</li><li><b>Dans la 3D</b> : clic glissé dans le vide pour tourner, molette pour zoomer.</li><li>Bloqué ? Le bouton <b>💡 Indice</b> donne jusqu’à 3 aides.</li></ul>';
+const WELCOME = '<p><b>Comment ça marche :</b></p><ul style="margin:4px 0;padding-left:18px;line-height:1.5"><li><b>Au-dessus de la 3D</b> : la mission, son guide pas à pas (les étapes se cochent toutes seules), les contraintes et le bouton « Lancer l’épreuve ».</li><li><b>En haut à gauche de la 3D</b> : l’icône « Outils ». Survolez-la : le menu s’ouvre (pousser, câble, diagonale, lien, panneau, gomme). Les outils grisés sont verrouillés.</li><li><b>Dans la 3D</b> : clic glissé dans le vide pour tourner, molette pour zoomer.</li><li><b>En bas à droite de la 3D</b> : le lecteur. ▶ lance la simulation (elle est en pause au départ), ⏮ revient au début et reconstruit, ⏪ et la ligne du temps permettent de revoir ce qui s’est passé, ⏩ change la vitesse. On ne modifie le bâtiment qu’au début (point vert).</li><li>Bloqué ? Le bouton <b>💡 Indice</b> donne jusqu’à 3 aides.</li></ul>';
 /* ---------- Guide pas à pas (initiations) ---------- */
 const misGuideL = () => (MIS && misEt().guide) || null;
 function misGuideOk(k) {
@@ -5606,6 +5874,14 @@ function misUI() {
   if (MIS.ind >= 3 && !MIS.sol) h += `<button class="btn ghost sm" id="m-sol" type="button">Voir une solution</button>`;
   h += `</div>`;
   $('misBlk').innerHTML = h;
+  const TN = { cable: ['Câbles', 'cable'], bois: ['Diagonales bois', 'bois'], lien: ['Liens', 'lien'], panneau: ['Panneaux', 'panneau'] };
+  let r = '<h4>Disponibles</h4>';
+  for (const t of misTools()) if (TN[t]) { const k = TN[t][1], lim = mx[k] != null ? mx[k] : null; r += lim == null ? `<div class="inf"><span>${TN[t][0]}</span><b>libre</b></div>` : `<div class="${lim - n[k] <= 0 ? 'zero' : ''}"><span>${TN[t][0]}</span><b>${Math.max(0, lim - n[k])} / ${lim}</b></div>`; }
+  if (mx.total != null) r += `<div class="${mx.total - n.total <= 0 ? 'zero' : ''}"><span>Éléments en tout</span><b>${Math.max(0, mx.total - n.total)} / ${mx.total}</b></div>`;
+  if (m.budget) { const c = misCout(P.fixToit, P.ancrage); r += `<div class="${c >= 3 ? 'zero' : ''}"><span>Budget restant</span><b>${3 - c} pt</b></div>`; }
+  if (misTools().includes('ouverture') && m.baieUnique) r += '<div><span>Baie</span><b>à déplacer</b></div>';
+  const rg = misEt().regl || {}; if ('ancrage' in rg || 'fixToit' in rg) r += `<div><span>Réglables</span><b>${['ancrage' in rg ? 'ancrage' : '', 'fixToit' in rg ? 'charpente' : ''].filter(x => x).join(', ')}</b></div>`;
+  $('rest').innerHTML = r; $('rest').hidden = r === '<h4>Disponibles</h4>';
 }
 $('misBlk').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !MIS) return;
@@ -5627,7 +5903,7 @@ function eprStart(fast) {
   const e = misEt();
   EPR = { tests: e.tests, i: -1, fast, snap: JSON.stringify({ P, BR, JOV }), cam: camSnap(),
     sv: { V: { dir: VENT.dir, v: VENT.v, adv: VENT.adv, terr: VENT.terr, raf: VENT.raf }, S: { ag: SEI.ag, sig: SEI.sig, D: SEI.D, f: SEI.f, dir: SEI.dir }, bard: U.bard } };
-  MIS.res = []; MIS.msg = '';
+  MIS.res = []; MIS.msg = ''; U.paused = false;
   eprNext();
 }
 function eprRestore() { // remet le bâtiment tel que l'élève l'a conçu
@@ -5652,9 +5928,10 @@ function eprNext() {
 }
 function eprTick() {
   const E = EPR, t = E.tests[E.i], dt = 1 / 60, t0 = performance.now();
-  for (let k = 0; E.fast ? performance.now() - t0 < 30 : k < 4; k++) {
+  if (TL.live && !TL.s.length) TL.s.push(tlSnap());
+  for (let k = 0; E.fast ? performance.now() - t0 < 30 : k < Math.max(1, Math.round(4 * U.speed)); k++) {
     VENT.ramp += ((VENT.on ? 1 : 0) - VENT.ramp) * Math.min(1, dt * 0.8);
-    forces(sim.t); sim.step(dt, 24); E.s++;
+    forces(sim.t); sim.step(dt, 24); E.s++; tlRecord();
     if (E.fin < 0) {
       let m = 0;
       for (let q = 0; q < M.nodes.length; q++) { if (M.nodes[q].anchor) continue; const d = sim.dep(q); m = Math.max(m, Math.hypot(d[0], d[2])); if (d[1] < -0.5) E.ruine = true; }
@@ -5674,7 +5951,7 @@ function eprJudge() {
   MIS.res[E.i] = { st: E.st, ev: sim.events.length ? evTxt(sim.events[0]) : '' };
   if (E.st === 'STABLE') return eprNext();
   const r = MIS.res[E.i];
-  MIS.msg = `<b>${t.lab} : ${ST_NOM[E.st]}.</b> ` + (r.ev ? `Premier élément qui a lâché : ${r.ev}.` : E.st === 'DEFORME' ? `Le bâtiment tient mais se déplace de ${fmt(E.mx * 1000, 0)} mm en tête, plus que la limite de ${fmt(M.Hn / 150 * 1000, 0)} mm (h/150).` : 'Le bâtiment n’a pas tenu.') + ' Modifiez votre bâtiment puis relancez l’épreuve (« Reconstruire » remet la structure debout).';
+  MIS.msg = `<b>${t.lab} : ${ST_NOM[E.st]}.</b> ` + (r.ev ? `Premier élément qui a lâché : ${r.ev}.` : E.st === 'DEFORME' ? `Le bâtiment tient mais se déplace de ${fmt(E.mx * 1000, 0)} mm en tête, plus que la limite de ${fmt(M.Hn / 150 * 1000, 0)} mm (h/150).` : 'Le bâtiment n’a pas tenu.') + ' Revoyez la ruine avec ⏪ ou la ligne du temps, puis revenez au début (⏮) pour modifier le bâtiment et relancez l’épreuve.';
   const e = misEt();
   if (e.failMsg && (!e.failIf || misCount()[e.failIf] > 0)) MIS.pop = ['Pas assez résistant', e.failMsg];
   eprEnd(false);
@@ -5690,7 +5967,7 @@ function eprEnd(ok) {
   MIS.lastOk = ok; MIS.lastRes = MIS.res.map(r => r && r.st);
   if (ok) eprRestore();
   eprCleanup();
-  if (!ok) { misUI(); if (MIS.pop) { misPop(MIS.pop[0], MIS.pop[1]); MIS.pop = null; } return; }
+  if (!ok) { U.paused = true; tlHead(); misUI(); if (MIS.pop) { misPop(MIS.pop[0], MIS.pop[1]); MIS.pop = null; } return; }
   const m = MIS.m;
   if (MIS.et < m.etapes.length - 1) {
     MIS.et++; MIS.g = 0; MIS.ev.clear(); MIS.res = []; MIS.msg = `<b class="okc">Étape ${MIS.et} réussie !</b> Passez à l’étape suivante.`;
@@ -5752,7 +6029,7 @@ function spotReal() {
 }
 
 /* ---------- Accueil et liste des missions ---------- */
-function homeShow() { const n = MIS_LIST.filter(m => PROG.done[m.id]).length; $('h-prog').textContent = n ? `${n} / ${MIS_LIST.length} réussies` : 'Commencez par l’initiation'; $('homeModal').hidden = false; }
+function homeShow() { const n = MIS_LIST.filter(m => PROG.done[m.id]).length, nw = MIS_LIST.filter(misNew).length; $('h-prog').textContent = (n ? `${n} / ${MIS_LIST.length} réussies` : 'Commencez par l’initiation') + (nw ? ` · ${nw} nouvelle${nw > 1 ? 's' : ''}` : ''); $('homeModal').hidden = false; }
 function homeHide() { $('homeModal').hidden = true; }
 $('h-libre').addEventListener('click', () => { homeHide(); misQuit(); });
 $('h-mis').addEventListener('click', e => { homeHide(); openList(e.currentTarget); });
@@ -5761,13 +6038,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('homeMo
 function openList(btn) { drawList(); if ($('misModal').hidden) ouvrirFenetre('misModal', btn); }
 function drawList() {
   let h = '';
-  for (let b = 0; b < 4; b++) {
-    h += `<h4>${BLOCS[b]}</h4><div class="mgrid">`;
+  const nB = Math.max(...MIS_LIST.map(m => m.bloc)) + 1;
+  for (let b = 0; b < nB; b++) {
+    if (!MIS_LIST.some(m => m.bloc === b)) continue;
+    h += `<h4>${BLOCS[b] || 'Bloc ' + b}</h4><div class="mgrid">`;
     MIS_LIST.forEach((m, k) => {
       if (m.bloc !== b) return;
-      const ok = misUnlocked(k), d = PROG.done[m.id], cur = MIS && MIS.k === k;
-      h += `<button type="button" class="mcard${ok ? '' : ' lock'}${d ? ' done' : ''}${cur ? ' cur' : ''}" data-k="${k}"${ok ? '' : ' disabled'}>
-        <span class="mn">${misNom(m)}</span><b>${m.titre}</b><small>${m.notion}</small>
+      const ok = misUnlocked(k), d = PROG.done[m.id], cur = MIS && MIS.k === k, nw = misNew(m);
+      h += `<button type="button" class="mcard${ok ? '' : ' lock'}${d ? ' done' : ''}${cur ? ' cur' : ''}${nw ? ' new' : ''}" data-k="${k}"${ok ? '' : ' disabled'}>
+        <span class="mn">${misNom(m)}${nw ? '<i class="newb">Nouvelle</i>' : ''}</span><b>${m.titre}</b><small>${m.notion}</small>
         <em>${d ? `✓ réussie${d.ind ? ` · ${d.ind} indice${d.ind > 1 ? 's' : ''}` : ''}${d.sol ? ' · solution vue' : ''}` : ok ? 'À faire' : '🔒 Réussissez la précédente'}</em></button>`;
     });
     h += '</div>';
@@ -5780,13 +6059,14 @@ $('b-all').addEventListener('click', () => { PROG.all = !PROG.all; saveProg(); d
 let raz = 0;
 $('b-raz').addEventListener('click', e => {
   if (Date.now() - raz > 4000) { raz = Date.now(); e.currentTarget.textContent = 'Cliquez encore pour confirmer'; return; }
-  PROG = { done: {}, all: false }; saveProg(); e.currentTarget.textContent = 'Remettre la progression à zéro'; raz = 0; drawList();
+  PROG = { v: 2, done: {}, all: false, known: MIS_LIST.map(m => m.id), seen: PROG.seen, raz: true }; saveProg(); e.currentTarget.textContent = 'Remettre la progression à zéro'; raz = 0; drawList();
 });
 $('b-libre2').addEventListener('click', () => { $('misModal').hidden = true; misQuit(); });
 
 /* ---------- Test hors interface (validation) ---------- */
 window.__missions = {
   list: MIS_LIST.map(m => m.id),
+  state() { return MIS_LIST.map((m, k) => m.id + (misUnlocked(k) ? '' : '🔒') + (misNew(m) ? '(N)' : '')).join(' '); },
   load(id) { misLoad(MIS_LIST.findIndex(m => m.id === id)); return { cells: M.cells.length, br: Object.keys(BR).length }; },
   etape(i) { MIS.et = i; MIS.res = []; misApplyUI(); misUI(); },
   sol() { misSolution(); },
